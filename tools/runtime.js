@@ -24,6 +24,10 @@
   function start() {
     if (started || !libs || !gotData || !gotExt) return;
     started = true;
+    // wait for the whole page to be read, so every held script is there
+    if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', run); else run();
+  }
+  function run() {
     ext('before');
     try { apply(); } catch (e) {}
     if (EDIT) {
@@ -32,7 +36,7 @@
       return;
     }
     D.querySelectorAll('script[type="text/lb-defer"]').forEach(function (o) {
-      var n = D.createElement('script'); n.text = o.text; o.parentNode.replaceChild(n, o);
+      try { var n = D.createElement('script'); n.text = o.text; o.parentNode.replaceChild(n, o); } catch (e) {}
     });
     ext('after');
   }
