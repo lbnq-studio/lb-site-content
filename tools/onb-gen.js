@@ -12,12 +12,15 @@
         sidep: 'These go straight into the contract and the invoices, so please use the company’s official details.',
         mail: 'Questions?', send: 'Send details', sendn: 'Your data is used only for contracts, invoices and the project.',
         err: 'Please fill in the fields marked with *.', fail: 'Something went wrong. Please try again, or email comercial@lucasbianque.com.br.',
-        dh: 'Thanks, ', dh2: 'Everything’s in.', dp: 'I’ll email you the contract and the next steps.',
+        dh: 'Thanks, ', dh2: 'Everything’s in.', dp: 'I’ve emailed you a summary. Here’s what comes next.',
         files: 'Browse', fhint: 'Up to 3 files, 20 MB each', fbig: 'Over 20 MB. Pick a smaller file or email it.', fmax: 'Up to 3 files.', sending: 'Sending...', up: 'Uploading',
         phelp: 'Area code + number', other: 'Other',
+        ph: { k: 'ionbcli1', src: 'https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/5fe0fef6-977e-4dd7-8754-49462677f631/lb-hw-3.jpg', alt: 'Campaign shot on the coast' },
+        prog: 'Progress', consent: 'I agree to the use of this data for contracts, invoices and the project, under Brazil’s data protection law (LGPD).', found: 'Found',
+        dlab: 'Details received', dsteps: [['Details', 'Received'], ['Contract', 'Signed online, by email'], ['Invoice', 'Sent by email'], ['Project', 'Starts right after']], dhelp: 'Something wrong?', nobook: '',
         sets: [
           ['About you', [['first', 'First name', 1, 'given-name'], ['last', 'Last name', 1, 'family-name'], ['email', 'Email', 1, 'email', 'email'], ['phone', 'Phone / WhatsApp', 1, 'tel', 'tel'], ['cpf', 'CPF / Personal tax ID', 1], ['role', 'Role / Job position', 1, 'organization-title']]],
-          ['Your business', [['business', 'Business name', 1, 'organization'], ['cnpj', 'CNPJ / Business tax ID (TIN, VAT, EIN)', 1], ['ie', 'IE · state registration (Brazil only)', 0], ['site', 'Portfolio, website or Instagram', 1, 'url'], ['address', 'Business full address', 1, 'street-address', 'area']]],
+          ['Your business', [['business', 'Business name', 1, 'organization'], ['cnpj', 'CNPJ / Business tax ID (TIN, VAT, EIN)', 1, '', '', 'With a Brazilian CNPJ I fill in the business name and address'], ['ie', 'IE · state registration (Brazil only)', 0], ['site', 'Portfolio, website or Instagram', 1, 'url'], ['finemail', 'Finance email for invoices', 0, 'email', 'email', 'Only if invoices go to someone else'], ['address', 'Business full address', 1, 'street-address', 'area']]],
           ['Documents', [['files', 'CNPJ card / Business registration certificate', 0, '', 'file']]]
         ]
       },
@@ -30,12 +33,15 @@
         sidep: 'Eles vão direto para o contrato e as faturas, então use os dados oficiais da empresa.',
         mail: 'Dúvidas?', send: 'Enviar dados', sendn: 'Seus dados são usados só para contratos, faturas e o projeto.',
         err: 'Preencha os campos marcados com *.', fail: 'Algo deu errado. Tente de novo ou mande para comercial@lucasbianque.com.br.',
-        dh: 'Obrigado, ', dh2: 'Recebi tudo.', dp: 'Vou te mandar o contrato e os próximos passos por e-mail.',
+        dh: 'Obrigado, ', dh2: 'Recebi tudo.', dp: 'Te mandei um resumo por e-mail. Os próximos passos são esses.',
         files: 'Escolher', fhint: 'Até 3 arquivos, de até 20 MB cada', fbig: 'Acima de 20 MB. Escolha um menor ou mande por e-mail.', fmax: 'Até 3 arquivos.', sending: 'Enviando...', up: 'Enviando arquivo',
         phelp: 'DDD + número', other: 'Outro',
+        ph: { k: 'ionbcli1', src: 'https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/5fe0fef6-977e-4dd7-8754-49462677f631/lb-hw-3.jpg', alt: 'Foto de campanha no litoral' },
+        prog: 'Seu progresso', consent: 'Autorizo o uso destes dados para contratos, faturas e o projeto, de acordo com a LGPD.', found: 'Encontrei',
+        dlab: 'Cadastro recebido', dsteps: [['Cadastro', 'Recebido'], ['Contrato', 'Assinatura online, por e-mail'], ['Fatura', 'Enviada por e-mail'], ['Projeto', 'Começa logo depois']], dhelp: 'Algo errado?', nobook: '',
         sets: [
           ['Sobre você', [['first', 'Nome', 1, 'given-name'], ['last', 'Sobrenome', 1, 'family-name'], ['email', 'E-mail', 1, 'email', 'email'], ['phone', 'Telefone / WhatsApp', 1, 'tel', 'tel'], ['cpf', 'CPF', 1], ['role', 'Cargo', 1, 'organization-title']]],
-          ['Sua empresa', [['business', 'Razão social / nome da empresa', 1, 'organization'], ['cnpj', 'CNPJ', 1], ['ie', 'Inscrição estadual (IE)', 0], ['site', 'Portfólio, site ou Instagram', 1, 'url'], ['address', 'Endereço completo da empresa', 1, 'street-address', 'area']]],
+          ['Sua empresa', [['business', 'Razão social / nome da empresa', 1, 'organization'], ['cnpj', 'CNPJ', 1, '', '', 'Com o CNPJ eu preencho a razão social e o endereço'], ['ie', 'Inscrição estadual (IE)', 0], ['site', 'Portfólio, site ou Instagram', 1, 'url'], ['finemail', 'E-mail do financeiro', 0, 'email', 'email', 'Só se as faturas forem para outra pessoa'], ['address', 'Endereço completo da empresa', 1, 'street-address', 'area']]],
           ['Documentos', [['files', 'Cartão CNPJ', 0, '', 'file']]]
         ]
       }
@@ -50,12 +56,16 @@
         sidep: 'They go into your contract and payments. If you work through an agency or a company, add its details too.',
         mail: 'Questions?', send: 'Send details', sendn: 'Your data is used only for contracts, payments and the production.',
         err: 'Please fill in the fields marked with *.', fail: 'Something went wrong. Please try again, or email comercial@lucasbianque.com.br.',
-        dh: 'Thanks, ', dh2: 'You’re on the list.', dp: 'I’ll email you the contract and the production details.',
+        dh: 'Thanks, ', dh2: 'You’re on the list.', dp: 'I’ve emailed you a summary. Here’s what comes next.',
         files: 'Browse', fhint: 'Up to 3 files, 20 MB each', fbig: 'Over 20 MB. Pick a smaller file or email it.', fmax: 'Up to 3 files.', sending: 'Sending...', up: 'Uploading',
         phelp: 'Area code + number', other: 'Other',
+        ph: { k: 'ionbcrw1', src: 'https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/94e5b79c-96e7-4ddc-8a51-af7306b36561/lb-hw-2.jpg', alt: 'Behind the scenes on set' },
+        prog: 'Progress', consent: 'I agree to the use of this data for contracts, payments and the production, under Brazil’s data protection law (LGPD).', found: 'Found',
+        dlab: 'Details received', dsteps: [['Details', 'Received'], ['Contract', 'Signed online, by email'], ['Call sheet', 'Before the shoot'], ['Payment', 'As agreed in the contract']], dhelp: 'Something wrong?', nobook: 'If you have a book or composite, feel free to email it to me later.',
         sets: [
-          ['About you', [['first', 'First name', 1, 'given-name'], ['last', 'Last name', 1, 'family-name'], ['email', 'Email', 1, 'email', 'email'], ['phone', 'Phone / WhatsApp', 1, 'tel', 'tel'], ['cpf', 'CPF / Tax ID', 1], ['birth', 'Birth date', 1, 'bday', 'date'], ['address', 'Full address', 1, 'street-address', 'area']]],
-          ['Your work', [['role', 'Role / Occupation', 1, 'organization-title'], ['agency', 'Agency / Rep / Company name', 0, 'organization'], ['cnpj', 'CNPJ / Business tax ID (VAT, TIN, EIN)', 0], ['site', 'Portfolio, website or Instagram', 1, 'url']]],
+          ['About you', [['first', 'First name', 1, 'given-name'], ['last', 'Last name', 1, 'family-name'], ['email', 'Email', 1, 'email', 'email'], ['phone', 'Phone / WhatsApp', 1, 'tel', 'tel'], ['cpf', 'CPF / Tax ID', 1], ['birth', 'Birth date', 1, 'bday', 'date'], ['address', 'Full address', 1, 'street-address', 'area'], ['emergency', 'Emergency contact (name and phone)', 1], ['diet', 'Dietary restrictions or allergies', 0]]],
+          ['Your work', [['role', 'Role / Occupation', 1, 'organization-title'], ['agency', 'Agency / Rep / Company name', 0, 'organization'], ['cnpj', 'CNPJ / Business tax ID (VAT, TIN, EIN)', 0], ['site', 'Portfolio, website or Instagram', 1, 'url'], ['model', 'I’m a model or athlete', 0, '', 'toggle', [['height', 'Height'], ['size', 'Clothing size'], ['shoe', 'Shoe size']]]]],
+          ['Payment', [['pix', 'PIX key or how you get paid', 1, '', '', 'Outside Brazil, write PayPal, Wise or bank transfer'], ['bank', 'Bank details (bank, branch, account / IBAN)', 0]]],
           ['Book', [['files', 'Book / Composite / Business presentation', 0, '', 'file']]]
         ]
       },
@@ -68,12 +78,16 @@
         sidep: 'Eles vão para o seu contrato e os pagamentos. Se você trabalha por agência ou empresa, coloque os dados dela também.',
         mail: 'Dúvidas?', send: 'Enviar dados', sendn: 'Seus dados são usados só para contratos, pagamentos e a produção.',
         err: 'Preencha os campos marcados com *.', fail: 'Algo deu errado. Tente de novo ou mande para comercial@lucasbianque.com.br.',
-        dh: 'Obrigado, ', dh2: 'Você está no time.', dp: 'Vou te mandar o contrato e os detalhes da produção por e-mail.',
+        dh: 'Obrigado, ', dh2: 'Você está no time.', dp: 'Te mandei um resumo por e-mail. Os próximos passos são esses.',
         files: 'Escolher', fhint: 'Até 3 arquivos, de até 20 MB cada', fbig: 'Acima de 20 MB. Escolha um menor ou mande por e-mail.', fmax: 'Até 3 arquivos.', sending: 'Enviando...', up: 'Enviando arquivo',
         phelp: 'DDD + número', other: 'Outro',
+        ph: { k: 'ionbcrw1', src: 'https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/94e5b79c-96e7-4ddc-8a51-af7306b36561/lb-hw-2.jpg', alt: 'Bastidores de uma produção' },
+        prog: 'Seu progresso', consent: 'Autorizo o uso destes dados para contratos, pagamentos e a produção, de acordo com a LGPD.', found: 'Encontrei',
+        dlab: 'Cadastro recebido', dsteps: [['Cadastro', 'Recebido'], ['Contrato', 'Assinatura online, por e-mail'], ['Ordem do dia', 'Antes da produção'], ['Pagamento', 'Como combinado no contrato']], dhelp: 'Algo errado?', nobook: 'Se tiver book ou composite, pode me mandar depois por e-mail.',
         sets: [
-          ['Sobre você', [['first', 'Nome', 1, 'given-name'], ['last', 'Sobrenome', 1, 'family-name'], ['email', 'E-mail', 1, 'email', 'email'], ['phone', 'Telefone / WhatsApp', 1, 'tel', 'tel'], ['cpf', 'CPF', 1], ['birth', 'Data de nascimento', 1, 'bday', 'date'], ['address', 'Endereço completo', 1, 'street-address', 'area']]],
-          ['Seu trabalho', [['role', 'Função / profissão', 1, 'organization-title'], ['agency', 'Agência / representante / empresa', 0, 'organization'], ['cnpj', 'CNPJ', 0], ['site', 'Portfólio, site ou Instagram', 1, 'url']]],
+          ['Sobre você', [['first', 'Nome', 1, 'given-name'], ['last', 'Sobrenome', 1, 'family-name'], ['email', 'E-mail', 1, 'email', 'email'], ['phone', 'Telefone / WhatsApp', 1, 'tel', 'tel'], ['cpf', 'CPF', 1], ['birth', 'Data de nascimento', 1, 'bday', 'date'], ['address', 'Endereço completo', 1, 'street-address', 'area'], ['emergency', 'Contato de emergência (nome e telefone)', 1], ['diet', 'Restrição alimentar ou alergia', 0]]],
+          ['Seu trabalho', [['role', 'Função / profissão', 1, 'organization-title'], ['agency', 'Agência / representante / empresa', 0, 'organization'], ['cnpj', 'CNPJ', 0], ['site', 'Portfólio, site ou Instagram', 1, 'url'], ['model', 'Sou modelo ou atleta', 0, '', 'toggle', [['height', 'Altura'], ['size', 'Roupa (P, M, G ou número)'], ['shoe', 'Calçado']]]]],
+          ['Pagamento', [['pix', 'Chave PIX', 1], ['bank', 'Banco, agência e conta', 0, '', '', 'Opcional, se preferir transferência']]],
           ['Book', [['files', 'Book / composite / apresentação', 0, '', 'file']]]
         ]
       }
@@ -116,27 +130,63 @@
 .ob .dn{grid-column:6/-1;outline:none}.ob .dn>.lab{display:block;margin-bottom:16px}
 .ob .dn h2{margin:0 0 14px;font-size:clamp(28px,2.6vw,46px);line-height:1.05;letter-spacing:-.025em}.ob .dn h2 em{color:#cfd0cb}
 .ob .dn p{margin:0;font-size:17px;color:#cfd0cb}
-@media (max-width:860px){.ob-side,.ob form,.ob .dn{grid-column:1/-1}.ob-side{position:static}.ob .row{grid-template-columns:1fr}}
+.ob-ph{padding:clamp(48px,8vh,96px) var(--g) clamp(8px,2vh,24px)}
+.ob-fig{margin:0;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:21/9;background:#1a1a1a}
+.ob-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ob-steps{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--line)}
+.ob-steps li{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--mut);cursor:pointer;transition:color .4s}
+.ob-steps li .lab{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);font-size:10px;letter-spacing:.04em;transition:background .4s,border-color .4s,color .4s}
+.ob-steps li.on{color:var(--ink)}.ob-steps li.on .lab{border-color:var(--ink);color:var(--ink)}
+.ob-steps li.done{color:var(--ink)}.ob-steps li.done .lab{background:var(--ink);border-color:var(--ink);color:#121212;font-size:0}
+.ob-steps li.done .lab::after{content:"";width:8px;height:4px;border-left:1.6px solid #121212;border-bottom:1.6px solid #121212;transform:translateY(-1px) rotate(-45deg)}
+.ob .fld label.ck{display:flex;align-items:flex-start;gap:14px;cursor:pointer;font-size:15px;line-height:1.5;color:#cfd0cb;text-transform:none;letter-spacing:0}
+.ob .ck input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;min-height:0;margin:1px 0 0;padding:0;border:1px solid rgba(236,236,232,.35);border-radius:6px;background:transparent;display:grid;place-items:center;cursor:pointer;transition:background .3s,border-color .3s}
+.ob .ck input::after{content:"";width:9px;height:5px;border-left:1.6px solid #121212;border-bottom:1.6px solid #121212;transform:translateY(-1px) rotate(-45deg);opacity:0}
+.ob .ck input:checked{background:var(--ink);border-color:var(--ink)}.ob .ck input:checked::after{opacity:1}
+.ob .ck input:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.ob .fld.bad .ck input{border-color:#e6b3a7}
+.ob .sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 20px;grid-column:1/-1;padding:18px;border:1px solid var(--line);border-radius:12px}
+.ob .sub[hidden]{display:none}
+.ob .found{color:#a9d8b0}
+.ob .dn .dn-steps{list-style:none;margin:clamp(28px,4vh,40px) 0 0;padding:clamp(22px,2.2vw,32px);border:1px solid var(--line);border-radius:16px;background:#151515;--topo:.06}
+.ob .dn-steps li{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:14px;padding:15px 0;border-bottom:1px dashed rgba(236,236,232,.14);font-size:16px;color:var(--mut)}
+.ob .dn-steps li:last-child{border-bottom:0}
+.ob .dn-steps li b{font-weight:400;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.ob .dn-steps li span{text-align:right}
+.ob .dn-steps li i{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.ob .dn-steps li.ok{color:var(--ink)}.ob .dn-steps li.ok i{background:var(--ink);border-color:var(--ink)}
+.ob .dn-steps li.ok i::after{content:"";width:8px;height:4px;border-left:1.6px solid #121212;border-bottom:1.6px solid #121212;transform:translateY(-1px) rotate(-45deg)}
+.ob .dn-steps li.nx{color:var(--ink)}.ob .dn-steps li.nx i{border-color:var(--ink)}
+.ob .dn-steps li.nx i::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink);animation:obp 1.8s ease-in-out infinite}
+@keyframes obp{0%,100%{opacity:1}50%{opacity:.25}}
+.ob .dn .dn-help{margin-top:22px;font-size:15px;color:var(--mut)}.ob .dn .dn-help a{color:var(--ink)}
+.ob .dn #ob-nobook{margin-top:10px}
+/* Safari: keep the topo texture and the sticky column on their own layers so scrolling doesn't repaint them */
+.is-safari .kit-topo::before{-webkit-transform:translateZ(0);transform:translateZ(0)}
+.is-safari .ob-side{-webkit-transform:translateZ(0);transform:translateZ(0)}
+.is-safari .ob-fig img{-webkit-transform:translateZ(0);transform:translateZ(0)}
+@media (max-width:860px){.ob-side,.ob form,.ob .dn{grid-column:1/-1}.ob-side{position:static}.ob-steps{display:none}.ob .row{grid-template-columns:1fr}.ob-fig{aspect-ratio:4/3}.ob .sub{grid-template-columns:1fr}.ob .dn-steps li{grid-template-columns:30px 1fr}.ob .dn-steps li span{grid-column:2;text-align:left}}
 `;
 
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
   function html(kind, lang) {
     const t = T[kind][lang];
-    let n = 0;
-    const sets = t.sets.map((s, i) => {
-      const flds = s[1].map(([name, label, req, ac, type]) => {
-        n++;
-        const L = esc(label) + (req ? ' *' : '');
-        const r = req ? ' required' : '';
-        const a = ac ? ` autocomplete="${ac}"` : '';
-        if (type === 'file') return `<div class="fld wide"><label for="o-files">${L}</label><label class="file" for="o-files"><span class="lab">${t.files}</span><span id="o-files-t">${t.fhint}</span><input id="o-files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.doc,.docx,.key,.ppt,.pptx,.zip"></label><ul class="flist" id="o-flist"></ul></div>`;
-        if (type === 'tel') return `<div class="fld"><label for="o-phone">${L}</label><div class="tel"><select id="o-ddi" aria-label="DDI" autocomplete="tel-country-code"></select><input id="o-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national"${r}></div><span class="help" id="o-phone-help">${t.phelp}</span></div>`;
-        if (type === 'area') return `<div class="fld wide"><label for="o-${name}">${L}</label><textarea id="o-${name}" name="${name}"${a}${r}></textarea></div>`;
-        return `<div class="fld${name === 'site' || name === 'business' && false ? ' wide' : ''}"><label for="o-${name}">${L}</label><input id="o-${name}" name="${name}" type="${type || 'text'}"${a}${r}></div>`;
-      }).join('');
-      return `<fieldset class="fade"><legend class="sf"><span class="lab">0${i + 1}</span>${esc(s[0])}</legend><div class="row">${flds}</div></fieldset>`;
-    }).join('\n');
+    const WIDE = ['address', 'finemail'];
+    const fld = ([name, label, req, ac, type, help]) => {
+      const L = esc(label) + (req ? ' *' : '');
+      const r = req ? ' required' : '';
+      const a = ac ? ` autocomplete="${ac}"` : '';
+      const h = help && typeof help === 'string' ? `<span class="help" id="o-${name}-help">${esc(help)}</span>` : '';
+      if (type === 'file') return `<div class="fld wide"><label for="o-files">${L}</label><label class="file" for="o-files"><span class="lab">${t.files}</span><span id="o-files-t">${t.fhint}</span><input id="o-files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.doc,.docx,.key,.ppt,.pptx,.zip"></label><ul class="flist" id="o-flist"></ul></div>`;
+      if (type === 'tel') return `<div class="fld"><label for="o-phone">${L}</label><div class="tel"><select id="o-ddi" aria-label="DDI" autocomplete="tel-country-code"></select><input id="o-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national"${r}></div><span class="help" id="o-phone-help">${t.phelp}</span></div>`;
+      if (type === 'area') return `<div class="fld wide"><label for="o-${name}">${L}</label><textarea id="o-${name}" name="${name}"${a}${r}></textarea>${h}</div>`;
+      if (type === 'toggle') return `<div class="fld wide"><label class="ck"><input type="checkbox" id="o-${name}" name="${name}" value="${lang === 'pt' ? 'Sim' : 'Yes'}" aria-controls="o-${name}-sub"><span>${esc(label)}</span></label></div><div class="sub" id="o-${name}-sub" hidden>${help.map(([n, l]) => `<div class="fld"><label for="o-${n}">${esc(l)}</label><input id="o-${n}" name="${n}" type="text"></div>`).join('')}</div>`;
+      return `<div class="fld${WIDE.includes(name) ? ' wide' : ''}"><label for="o-${name}">${L}</label><input id="o-${name}" name="${name}" type="${type || 'text'}"${a}${r}${name === 'cpf' || name === 'cnpj' ? ' inputmode="text"' : ''}>${h}</div>`;
+    };
+    const sets = t.sets.map((s, i) => `<fieldset class="fade" id="o-set-${i}"><legend class="sf"><span class="lab">0${i + 1}</span>${esc(s[0])}</legend><div class="row">${s[1].map(fld).join('')}</div></fieldset>`).join('\n');
+    const steps = t.sets.map((s, i) => `<li data-i="${i}"><span class="lab">0${i + 1}</span>${esc(s[0])}</li>`).join('');
+    const dsteps = t.dsteps.map((d, i) => `<li class="${i === 0 ? 'ok' : i === 1 ? 'nx' : ''}"><i></i><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join('');
     return `<section class="tx" id="top" data-intro>
 <div class="sh"><span class="lab"><b>(${t.eb})</b>${t.eb2}</span><span class="lab">Lucas Bianque Studio</span></div>
 <div class="grid12 tx-b">
@@ -155,24 +205,31 @@ ${t.rows.map((r, i) => `<div${i === 3 ? ' class="nx"' : ''}><dt>${r[0]}</dt><dd>
 </div>
 </section>
 
+<section class="ob-ph"><figure class="ob-fig fade"><img data-k="${t.ph.k}" src="${t.ph.src}" alt="${esc(t.ph.alt)}" loading="lazy" decoding="async"></figure></section>
+
 <section class="ob" id="form">
 <div class="sh"><span class="lab"><b>(01)</b>${t.sh}</span><span class="lab">${t.req}</span></div>
 <div class="grid12 ob-b">
 <aside class="ob-side fade">
 <h2 class="h2 sf split">${t.side}</h2>
 <p>${t.sidep}</p>
+<ol class="ob-steps" aria-label="${esc(t.prog)}">${steps}</ol>
 <dl><div><dt class="lab">${t.mail}</dt><dd style="margin:0"><a class="ul" href="mailto:comercial@lucasbianque.com.br" style="font-size:16px;letter-spacing:0;text-transform:none">comercial@lucasbianque.com.br</a></dd></div></dl>
 </aside>
 <form id="ob" novalidate data-kind="${kind}">
 <input type="text" name="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
 ${sets}
+<div class="fld ckf fade"><label class="ck"><input type="checkbox" id="o-consent" name="consent" value="${lang === 'pt' ? 'Sim' : 'Yes'}" required><span>${esc(t.consent)} *</span></label></div>
 <div class="send fade"><button class="btn mag" type="submit">${t.send} <i><b>→</b><b>→</b></i></button><span>${t.sendn}</span></div>
 <p class="err" id="ob-err" role="alert" hidden>${t.err}</p>
 </form>
 <div class="dn" id="ob-done" hidden tabindex="-1">
-<span class="lab"><b>(OK)</b> Lucas Bianque Studio</span>
+<span class="lab"><b>(OK)</b> ${t.dlab}</span>
 <h2 class="sf">${t.dh}<span id="ob-name"></span>. <em>${t.dh2}</em></h2>
 <p>${t.dp}</p>
+<ol class="dn-steps kit-topo">${dsteps}</ol>
+${t.nobook ? `<p id="ob-nobook" hidden>${esc(t.nobook)}</p>` : ''}
+<p class="dn-help">${t.dhelp} <a class="ul" href="mailto:comercial@lucasbianque.com.br">comercial@lucasbianque.com.br</a></p>
 </div>
 </div>
 </section>`;
@@ -180,11 +237,12 @@ ${sets}
 
   function js(kind, lang) {
     const t = T[kind][lang];
-    const M = { err: t.err, fail: t.fail, fbig: t.fbig, fmax: t.fmax, fhint: t.fhint, sending: t.sending, up: t.up, other: t.other, phelp: t.phelp };
+    const M = { err: t.err, fail: t.fail, fbig: t.fbig, fmax: t.fmax, fhint: t.fhint, sending: t.sending, up: t.up, other: t.other, phelp: t.phelp, found: t.found };
     return `{
   const E = LB.E, KIND = ${JSON.stringify(kind)}, M = ${JSON.stringify(M)};
   const API = 'https://script.google.com/macros/s/AKfycbzXBZP1feN-sZtzbsCilA4orG8F6tv5M8Q4O6SgpuAODUF1xChJG2K_5HxsLNe6QW9OcA/exec';
   const form = document.getElementById('ob'), done = document.getElementById('ob-done'), err = document.getElementById('ob-err');
+  const go = (el) => { const top = el.getBoundingClientRect().top + scrollY - 120; LB.lenis ? LB.lenis.scrollTo(top, { duration: 1.2 }) : scrollTo({ top, behavior: 'smooth' }); };
   // phone: country code + mask
   const C = [['BR','+55','(11) 91234-5678'],['US','+1','(212) 555-0123'],['PT','+351','912 345 678'],['AR','+54','11 2345-6789'],['CL','+56','9 1234 5678'],['UY','+598','94 123 456'],['MX','+52','55 1234 5678'],['ES','+34','612 34 56 78'],['GB','+44','7400 123456'],['DE','+49','1512 3456789'],['FR','+33','6 12 34 56 78'],['IT','+39','312 345 6789'],['CA','+1','(416) 555-0123'],['AU','+61','412 345 678']];
   const flag = (cc) => cc.replace(/./g, (ch) => String.fromCodePoint(127397 + ch.charCodeAt(0)));
@@ -195,11 +253,37 @@ ${sets}
   const mask = () => { const d = ph.value.replace(/\\D/g, ''); ph.value = ddi.value === '+55' ? fBR(d) : ddi.value === '+1' ? fUS(d) : d.slice(0, 15).replace(/(\\d{3})(?=\\d)/g, '$1 '); };
   const setCode = () => { const o = ddi.selectedOptions[0], c = C.find((x) => x[0] === (o && o.dataset.cc)); ph.placeholder = c ? c[2] : ''; help.textContent = ddi.value ? M.phelp : '+ ...'; mask(); };
   ddi.addEventListener('change', setCode); ph.addEventListener('input', mask); setCode();
+  // CPF and CNPJ get their dots and dashes while typing, only for Brazilian numbers (letters are left alone)
+  const BR = () => ddi.value === '+55' || document.documentElement.lang.startsWith('pt');
+  const pat = (d, p) => { let o = '', i = 0; for (const ch of p) { if (i >= d.length) break; if (ch === '#') o += d[i++]; else o += ch; } return o; };
+  const fmt = (el, n, p) => { if (!el) return; el.addEventListener('input', () => { if (!BR() || /[a-z]/i.test(el.value)) return; const d = el.value.replace(/\\D/g, '').slice(0, n); el.value = pat(d, p); }); };
+  const cpf = form.querySelector('[name="cpf"]'), cnpj = form.querySelector('[name="cnpj"]');
+  fmt(cpf, 11, '###.###.###-##'); fmt(cnpj, 14, '##.###.###/####-##');
+  // a Brazilian CNPJ fills in the company name and address from the public registry, without overwriting anything typed
+  if (cnpj) {
+    const note = document.getElementById('o-cnpj-help') || (() => { const n = document.createElement('span'); n.className = 'help'; cnpj.after(n); return n; })();
+    const hint = note.textContent; let last = '';
+    const look = async () => {
+      const d = cnpj.value.replace(/\\D/g, ''); if (d.length !== 14 || d === last) return; last = d;
+      try {
+        const r = await fetch('https://brasilapi.com.br/api/cnpj/v1/' + d); if (!r.ok) { note.textContent = hint; note.classList.remove('found'); return; }
+        const j = await r.json();
+        const fill = (n, v) => { const f = form.querySelector('[name="' + n + '"]'); if (f && !f.value.trim() && v) { f.value = v; f.dispatchEvent(new Event('input', { bubbles: true })); } };
+        const cep = String(j.cep || '').replace(/\\D/g, '');
+        const addr = [[j.descricao_tipo_de_logradouro, j.logradouro].filter(Boolean).join(' ') + (j.numero ? ', ' + j.numero : ''), j.complemento, j.bairro, [j.municipio, j.uf].filter(Boolean).join(' - '), cep.length === 8 ? 'CEP ' + cep.slice(0, 5) + '-' + cep.slice(5) : ''].map((x) => String(x || '').trim()).filter(Boolean).join(', ');
+        if (KIND === 'client') { fill('business', j.razao_social); fill('address', addr); } else fill('agency', j.nome_fantasia || j.razao_social);
+        if (j.razao_social) { note.textContent = M.found + ' · ' + j.razao_social; note.classList.add('found'); }
+      } catch (x) {}
+    };
+    cnpj.addEventListener('blur', look); cnpj.addEventListener('input', () => { if (cnpj.value.replace(/\\D/g, '').length === 14) look(); });
+  }
+  // model / athlete toggle shows the sizes
+  form.querySelectorAll('input[type=checkbox][aria-controls]').forEach((c) => { const sub = document.getElementById(c.getAttribute('aria-controls')); const set = () => { sub.hidden = !c.checked; if (window.ScrollTrigger) ScrollTrigger.refresh(); }; c.addEventListener('change', set); set(); });
   // files: up to 3, 20 MB each
   const fin = document.getElementById('o-files'), ft = document.getElementById('o-files-t'), fl = document.getElementById('o-flist');
   let picked = [];
   const size = (b) => b < 1048576 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(1) + ' MB';
-  const showFiles = () => { fl.innerHTML = picked.map((f, i) => '<li>' + f.name.replace(/</g, '&lt;') + ' · ' + size(f.size) + ' <a href="#" data-i="' + i + '" class="ul">×</a></li>').join(''); };
+  const showFiles = () => { fl.innerHTML = picked.map((f, i) => '<li>' + f.name.replace(/</g, '&lt;') + ' · ' + size(f.size) + ' <a href="#" data-i="' + i + '" class="ul">×</a></li>').join(''); markDone(); };
   fin.addEventListener('change', () => {
     const add = [...fin.files]; fin.value = '';
     for (const f of add) { if (f.size > 20 * 1048576) { ft.textContent = f.name + ' · ' + M.fbig; continue; } if (picked.length >= 3) { ft.textContent = M.fmax; break; } picked.push(f); ft.textContent = M.fhint; }
@@ -207,10 +291,13 @@ ${sets}
   });
   fl.addEventListener('click', (e) => { const a = e.target.closest('a[data-i]'); if (!a) return; e.preventDefault(); picked.splice(+a.dataset.i, 1); showFiles(); });
   const b64 = (f) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(f); });
-  // a block gets a check once its required fields are filled
-  const valid = (f) => f.value.trim() && (f.type !== 'email' || /^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(f.value.trim()));
-  const markDone = () => form.querySelectorAll('fieldset').forEach((fs) => { const req = fs.querySelectorAll('[required]'); fs.classList.toggle('done', req.length ? [...req].every(valid) : picked.length > 0); });
+  // a block gets a check once its required fields are filled, here and in the progress list beside the form
+  const sets = [...form.querySelectorAll('fieldset')], steps = [...document.querySelectorAll('.ob-steps li')];
+  const valid = (f) => f.type === 'checkbox' ? f.checked : f.value.trim() && (f.type !== 'email' || /^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(f.value.trim()));
+  const markDone = () => sets.forEach((fs, i) => { const req = fs.querySelectorAll('[required]'); const ok = req.length ? [...req].every(valid) : picked.length > 0; fs.classList.toggle('done', ok); steps[i] && steps[i].classList.toggle('done', ok); });
   form.addEventListener('input', markDone); form.addEventListener('change', markDone);
+  form.addEventListener('focusin', () => sets.forEach((fs, i) => steps[i] && steps[i].classList.toggle('on', fs.contains(document.activeElement))));
+  steps.forEach((li, i) => li.addEventListener('click', () => { go(sets[i]); const f = sets[i].querySelector('input:not([type=checkbox]), textarea'); f && setTimeout(() => f.focus({ preventScroll: true }), 700); }));
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     let ok = true;
@@ -220,7 +307,7 @@ ${sets}
     const btn = form.querySelector('button[type=submit]'), lbl = btn.firstChild.nodeValue; btn.disabled = true; btn.firstChild.nodeValue = M.sending + ' ';
     const val = (n) => { const f = form.querySelector('[name="' + n + '"]'); return f ? f.value.trim() : ''; };
     const data = { action: 'onboard', kind: KIND, hp: val('hp'), lang: document.documentElement.lang, page: location.href };
-    form.querySelectorAll('input[name], textarea[name]').forEach((f) => { if (f.name !== 'hp') data[f.name] = f.value.trim(); });
+    form.querySelectorAll('input[name], textarea[name]').forEach((f) => { if (f.name === 'hp') return; if (f.type === 'checkbox') data[f.name] = f.checked ? f.value : ''; else if (!f.closest('[hidden]')) data[f.name] = f.value.trim(); });
     data.phone = ph.value.trim() ? (ddi.value + ' ' + ph.value.trim()).trim() : '';
     try {
       data.files = [];
@@ -236,11 +323,15 @@ ${sets}
       if (!r.ok) throw new Error(r.error || 'send');
     } catch (x) { err.textContent = M.fail; err.hidden = false; btn.disabled = false; btn.firstChild.nodeValue = lbl; return; }
     document.getElementById('ob-name').textContent = val('first');
+    const nb = document.getElementById('ob-nobook'); if (nb) nb.hidden = picked.length > 0;
+    steps.forEach((li) => { li.classList.add('done'); li.classList.remove('on'); });
     const show = () => {
       form.hidden = true; form.style.display = 'none'; done.hidden = false; done.focus({ preventScroll: true });
-      const top = done.getBoundingClientRect().top + scrollY - 120;
-      LB.lenis ? LB.lenis.scrollTo(top, { duration: 1.2 }) : scrollTo({ top, behavior: 'smooth' });
-      if (LB.ok) gsap.from(done.children, { opacity: 0, y: 28, duration: 1, stagger: 0.08, ease: E, clearProps: 'all' });
+      go(done);
+      if (LB.ok) {
+        gsap.from(done.querySelectorAll(':scope > *'), { opacity: 0, y: 28, duration: 1, stagger: 0.08, ease: E, clearProps: 'all' });
+        gsap.from(done.querySelectorAll('.dn-steps li'), { opacity: 0, x: -16, duration: 0.8, stagger: 0.12, ease: E, delay: 0.35, clearProps: 'all' });
+      }
       if (window.ScrollTrigger) ScrollTrigger.refresh();
     };
     LB.ok ? gsap.to(form, { opacity: 0, y: -20, duration: 0.5, ease: 'power2.in', onComplete: show }) : show();
