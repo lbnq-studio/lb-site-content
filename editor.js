@@ -112,6 +112,7 @@
     <span class="lbx-mut" id="lbx-n">Nenhuma mudança</span>
     <button class="lbx-btn" id="lbx-hid" title="Textos que o código monta, como as opções do formulário">Escondidos</button>
     <button class="lbx-btn" id="lbx-aud" title="Destaca em vermelho o que ainda não dá para editar">Não editáveis</button>
+    <button class="lbx-btn" id="lbx-tr" title="Liga ou desliga a sugestão de tradução depois de editar">Tradução</button>
     <button class="lbx-btn" id="lbx-other">Ver em ${NAME[O]}</button>
     <button class="lbx-btn" id="lbx-drop" disabled>Descartar</button>
     <button class="lbx-btn pri" id="lbx-pub" disabled>Publicar</button>
@@ -160,6 +161,12 @@
   }
 
   // ---------- painel de tradução ----------
+  // no português vem desligado (para só ajustar a tradução); no inglês vem ligado. A escolha fica salva.
+  let suggest = (() => { try { const v = localStorage.getItem('lbtr-' + L); return v == null ? L === 'en' : v === '1'; } catch (_) { return L === 'en'; } })();
+  const trBtn = bar.querySelector('#lbx-tr');
+  const trLabel = () => { trBtn.textContent = 'Sugerir ' + NAME[O] + ': ' + (suggest ? 'sim' : 'não'); };
+  trLabel();
+  trBtn.onclick = () => { suggest = !suggest; try { localStorage.setItem('lbtr-' + L, suggest ? '1' : '0'); } catch (_) {} trLabel(); toast(suggest ? 'Depois de editar, aparece a sugestão em ' + NAME[O] : 'Edições só nesta língua. O ' + NAME[O] + ' fica como está.'); };
   let pan = null;
   function panel(k, html) {
     if (pan) pan.remove();
@@ -210,7 +217,7 @@
     upd();
     const n = all(k).length;
     if (n > 1) toast('Mudou em ' + n + ' lugares desta página. Nas outras páginas também muda.');
-    panel(k, html);
+    if (suggest) panel(k, html);
   }
   D.addEventListener('click', (e) => {
     if (e.target.closest('.lbx-bar,.lbx-pan,.lbx-mod')) return;
