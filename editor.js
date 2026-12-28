@@ -18,6 +18,8 @@
   css.textContent = `
   html.lb-edit .ld{display:none!important}
   html.lb-edit{scroll-behavior:auto}
+  html.lb-edit .hs-track,html.lb-edit .rail,html.lb-edit .pv-rail{flex-wrap:wrap!important;width:auto!important;max-width:100%!important;transform:none!important;row-gap:48px}
+  html.lb-edit .hs,html.lb-edit .hs-pin,html.lb-edit .rail-w,html.lb-edit .pv-wrap{height:auto!important;overflow:visible!important}
   html.lb-edit body{padding-top:56px!important}
   html.lb-edit [data-k]{cursor:text;outline:1px dashed rgba(236,236,232,.0);outline-offset:3px;transition:outline-color .2s}
   html.lb-edit [data-k]:hover{outline-color:rgba(236,236,232,.55)}
