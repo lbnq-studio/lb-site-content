@@ -63,8 +63,8 @@
         prog: 'Progress', consent: 'I agree to the use of this data for contracts, payments and the production, under Brazil’s data protection law (LGPD).', found: 'Found',
         dlab: 'Details received', dsteps: [['Details', 'Received'], ['Contract', 'Signed online, by email'], ['Call sheet', 'Before the shoot'], ['Payment', 'As agreed in the contract']], dhelp: 'Something wrong?', nobook: 'If you have a book or composite, feel free to email it to me later.',
         sets: [
-          ['About you', [['first', 'First name', 1, 'given-name'], ['last', 'Last name', 1, 'family-name'], ['email', 'Email', 1, 'email', 'email'], ['phone', 'Phone / WhatsApp', 1, 'tel', 'tel'], ['cpf', 'CPF / Tax ID', 1], ['birth', 'Birth date', 1, 'bday', 'date'], ['address', 'Full address', 1, 'street-address', 'area'], ['emergency', 'Emergency contact (name and phone)', 1], ['diet', 'Dietary restrictions or allergies', 0]]],
-          ['Your work', [['role', 'Role / Occupation', 1, 'organization-title'], ['agency', 'Agency / Rep / Company name', 0, 'organization'], ['cnpj', 'CNPJ / Business tax ID (VAT, TIN, EIN)', 0], ['site', 'Portfolio, website or Instagram', 1, 'url'], ['model', 'I’m a model or athlete', 0, '', 'toggle', [['height', 'Height'], ['size', 'Clothing size'], ['shoe', 'Shoe size']]]]],
+          ['About you', [['first', 'First name', 1, 'given-name'], ['last', 'Last name', 1, 'family-name'], ['email', 'Email', 1, 'email', 'email'], ['phone', 'Phone / WhatsApp', 1, 'tel', 'tel'], ['cpf', 'CPF / Tax ID', 1], ['birth', 'Birth date', 1, 'bday', 'date'], ['address', 'Full address', 1, 'street-address', 'area'], ['city', 'City / State / Country', 1, 'address-level2'], ['emergency', 'Emergency contact (name and phone)', 1], ['diet', 'Dietary restrictions or allergies', 0]]],
+          ['Your work', [['role', 'Role / Occupation', 1, 'organization-title'], ['agency', 'Agency / Rep / Company name', 0, 'organization'], ['cnpj', 'CNPJ / Business tax ID (VAT, TIN, EIN)', 0], ['site', 'Portfolio, website or Instagram', 1, 'url'], ['model', 'I’m a model or athlete', 0, '', 'toggle', [['height', 'Height (cm)', '170', 'cm'], ['top', 'Top / T-shirt', 'XS, S, M, L, XL'], ['bottom', 'Pants / bottom', 'US 6, EU 38'], ['shoe', 'Shoe size', 'US 8, EU 38'], ['bust', 'Bust / chest (cm)', '', 'cm'], ['waist', 'Waist (cm)', '', 'cm'], ['hips', 'Hips (cm)', '', 'cm']]]]],
           ['Payment', [['pix', 'PIX key or how you get paid', 1, '', '', 'Outside Brazil, write PayPal, Wise or bank transfer'], ['bank', 'Bank details (bank, branch, account / IBAN)', 0]]],
           ['Book', [['files', 'Book / Composite / Business presentation', 0, '', 'file']]]
         ]
@@ -85,8 +85,8 @@
         prog: 'Seu progresso', consent: 'Autorizo o uso destes dados para contratos, pagamentos e a produção, de acordo com a LGPD.', found: 'Encontrei',
         dlab: 'Cadastro recebido', dsteps: [['Cadastro', 'Recebido'], ['Contrato', 'Assinatura online, por e-mail'], ['Ordem do dia', 'Antes da produção'], ['Pagamento', 'Como combinado no contrato']], dhelp: 'Algo errado?', nobook: 'Se tiver book ou composite, pode me mandar depois por e-mail.',
         sets: [
-          ['Sobre você', [['first', 'Nome', 1, 'given-name'], ['last', 'Sobrenome', 1, 'family-name'], ['email', 'E-mail', 1, 'email', 'email'], ['phone', 'Telefone / WhatsApp', 1, 'tel', 'tel'], ['cpf', 'CPF', 1], ['birth', 'Data de nascimento', 1, 'bday', 'date'], ['address', 'Endereço completo', 1, 'street-address', 'area'], ['emergency', 'Contato de emergência (nome e telefone)', 1], ['diet', 'Restrição alimentar ou alergia', 0]]],
-          ['Seu trabalho', [['role', 'Função / profissão', 1, 'organization-title'], ['agency', 'Agência / representante / empresa', 0, 'organization'], ['cnpj', 'CNPJ', 0], ['site', 'Portfólio, site ou Instagram', 1, 'url'], ['model', 'Sou modelo ou atleta', 0, '', 'toggle', [['height', 'Altura'], ['size', 'Roupa (P, M, G ou número)'], ['shoe', 'Calçado']]]]],
+          ['Sobre você', [['first', 'Nome', 1, 'given-name'], ['last', 'Sobrenome', 1, 'family-name'], ['email', 'E-mail', 1, 'email', 'email'], ['phone', 'Telefone / WhatsApp', 1, 'tel', 'tel'], ['cpf', 'CPF', 1], ['birth', 'Data de nascimento', 1, 'bday', 'date'], ['address', 'Endereço completo', 1, 'street-address', 'area'], ['city', 'Cidade / estado', 1, 'address-level2'], ['emergency', 'Contato de emergência (nome e telefone)', 1], ['diet', 'Restrição alimentar ou alergia', 0]]],
+          ['Seu trabalho', [['role', 'Função / profissão', 1, 'organization-title'], ['agency', 'Agência / representante / empresa', 0, 'organization'], ['cnpj', 'CNPJ', 0], ['site', 'Portfólio, site ou Instagram', 1, 'url'], ['model', 'Sou modelo ou atleta', 0, '', 'toggle', [['height', 'Altura (cm)', '170', 'cm'], ['top', 'Top / camiseta', 'PP, P, M, G, GG'], ['bottom', 'Calça / bottom', '38'], ['shoe', 'Calçado', '37'], ['bust', 'Busto / tórax (cm)', '', 'cm'], ['waist', 'Cintura (cm)', '', 'cm'], ['hips', 'Quadril (cm)', '', 'cm']]]]],
           ['Pagamento', [['pix', 'Chave PIX', 1], ['bank', 'Banco, agência e conta', 0, '', '', 'Opcional, se preferir transferência']]],
           ['Book', [['files', 'Book / composite / apresentação', 0, '', 'file']]]
         ]
@@ -145,8 +145,9 @@
 .ob .fld label.ck input:checked{background:var(--ink);border-color:var(--ink)}.ob .fld label.ck input:checked::after{opacity:1}
 .ob .fld label.ck input:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 .ob .fld.bad .ck input{border-color:#e6b3a7}
-.ob .sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 20px;grid-column:1/-1;padding:18px;border:1px solid var(--line);border-radius:12px}
+.ob .sub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 20px;grid-column:1/-1;padding:18px;border:1px solid var(--line);border-radius:12px}
 .ob .sub[hidden]{display:none}
+.ob .unit{position:relative}.ob .unit input{padding-right:46px}.ob .unit span{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--mut);pointer-events:none}
 .ob .found{color:#a9d8b0}
 .ob .dn .dn-steps{list-style:none;margin:clamp(28px,4vh,40px) 0 0;padding:clamp(22px,2.2vw,32px);border:1px solid var(--line);border-radius:16px;background:#151515;--topo:.06}
 .ob .dn-steps li{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:14px;padding:15px 0;border-bottom:1px dashed rgba(236,236,232,.14);font-size:16px;color:var(--mut)}
@@ -165,14 +166,14 @@
 .is-safari .kit-topo::before{-webkit-transform:translateZ(0);transform:translateZ(0)}
 .is-safari .ob-side{-webkit-transform:translateZ(0);transform:translateZ(0)}
 .is-safari .ob-fig img{-webkit-transform:translateZ(0);transform:translateZ(0)}
-@media (max-width:860px){.ob-side,.ob form,.ob .dn{grid-column:1/-1}.ob-side{position:static}.ob-steps{display:none}.ob .row{grid-template-columns:1fr}.ob-fig{aspect-ratio:4/3}.ob .sub{grid-template-columns:1fr}.ob .dn-steps li{grid-template-columns:30px 1fr}.ob .dn-steps li span{grid-column:2;text-align:left}}
+@media (max-width:860px){.ob-side,.ob form,.ob .dn{grid-column:1/-1}.ob-side{position:static}.ob-steps{display:none}.ob .row{grid-template-columns:1fr}.ob-fig{aspect-ratio:4/3}.ob .sub{grid-template-columns:1fr 1fr}.ob .dn-steps li{grid-template-columns:30px 1fr}.ob .dn-steps li span{grid-column:2;text-align:left}}
 `;
 
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
   function html(kind, lang) {
     const t = T[kind][lang];
-    const WIDE = ['address', 'finemail'];
+    const WIDE = ['address', 'finemail', 'diet'];
     const fld = ([name, label, req, ac, type, help]) => {
       const L = esc(label) + (req ? ' *' : '');
       const r = req ? ' required' : '';
@@ -181,7 +182,7 @@
       if (type === 'file') return `<div class="fld wide"><label for="o-files">${L}</label><label class="file" for="o-files"><span class="lab">${t.files}</span><span id="o-files-t">${t.fhint}</span><input id="o-files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.doc,.docx,.key,.ppt,.pptx,.zip"></label><ul class="flist" id="o-flist"></ul></div>`;
       if (type === 'tel') return `<div class="fld"><label for="o-phone">${L}</label><div class="tel"><select id="o-ddi" aria-label="DDI" autocomplete="tel-country-code"></select><input id="o-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national"${r}></div><span class="help" id="o-phone-help">${t.phelp}</span></div>`;
       if (type === 'area') return `<div class="fld wide"><label for="o-${name}">${L}</label><textarea id="o-${name}" name="${name}"${a}${r}></textarea>${h}</div>`;
-      if (type === 'toggle') return `<div class="fld wide"><label class="ck"><input type="checkbox" id="o-${name}" name="${name}" value="${lang === 'pt' ? 'Sim' : 'Yes'}" aria-controls="o-${name}-sub"><span>${esc(label)}</span></label></div><div class="sub" id="o-${name}-sub" hidden>${help.map(([n, l]) => `<div class="fld"><label for="o-${n}">${esc(l)}</label><input id="o-${n}" name="${n}" type="text"></div>`).join('')}</div>`;
+      if (type === 'toggle') return `<div class="fld wide"><label class="ck"><input type="checkbox" id="o-${name}" name="${name}" value="${lang === 'pt' ? 'Sim' : 'Yes'}" aria-controls="o-${name}-sub"><span>${esc(label)}</span></label></div><div class="sub" id="o-${name}-sub" hidden>${help.map(([n, l, ph, u]) => `<div class="fld"><label for="o-${n}">${esc(l)}</label>${u ? `<div class="unit"><input id="o-${n}" name="${n}" type="text" inputmode="numeric" maxlength="3"${ph ? ` placeholder="${esc(ph)}"` : ''}><span>cm</span></div>` : `<input id="o-${n}" name="${n}" type="text"${ph ? ` placeholder="${esc(ph)}"` : ''}>`}</div>`).join('')}</div>`;
       return `<div class="fld${WIDE.includes(name) ? ' wide' : ''}"><label for="o-${name}">${L}</label><input id="o-${name}" name="${name}" type="${type || 'text'}"${a}${r}${name === 'cpf' || name === 'cnpj' ? ' inputmode="text"' : ''}>${h}</div>`;
     };
     const sets = t.sets.map((s, i) => `<fieldset class="fade" id="o-set-${i}"><legend class="sf"><span class="lab">0${i + 1}</span>${esc(s[0])}</legend><div class="row">${s[1].map(fld).join('')}</div></fieldset>`).join('\n');
@@ -277,6 +278,8 @@ ${t.nobook ? `<p id="ob-nobook" hidden>${esc(t.nobook)}</p>` : ''}
     };
     cnpj.addEventListener('blur', look); cnpj.addEventListener('input', () => { if (cnpj.value.replace(/\\D/g, '').length === 14) look(); });
   }
+  // measurements in cm take digits only
+  form.querySelectorAll('.unit input').forEach((i) => i.addEventListener('input', () => { i.value = i.value.replace(/\\D/g, '').slice(0, 3); }));
   // model / athlete toggle shows the sizes
   form.querySelectorAll('input[type=checkbox][aria-controls]').forEach((c) => { const sub = document.getElementById(c.getAttribute('aria-controls')); const set = () => { sub.hidden = !c.checked; if (window.ScrollTrigger) ScrollTrigger.refresh(); }; c.addEventListener('change', set); set(); });
   // files: up to 3, 20 MB each
