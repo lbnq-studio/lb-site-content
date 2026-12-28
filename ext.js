@@ -153,6 +153,19 @@
     });
   };
 
+  // ---------- phone versions of photos (<picture><source media=...>) ----------
+  X.keySources = function () {
+    D.querySelectorAll('picture source[srcset]').forEach(function (so) {
+      if (so.hasAttribute('data-k')) return;
+      var u = so.getAttribute('srcset').split(/\s+/)[0];
+      so.setAttribute('data-k', 'i' + hash(u)); so.__lbo = u;
+    });
+  };
+  X.applySources = function (d) {
+    var im = (d && d.i) || {};
+    D.querySelectorAll('picture source[data-k]').forEach(function (so) { var v = im[so.getAttribute('data-k')]; if (v) so.setAttribute('srcset', v); });
+  };
+
   // ---------- focus points ----------
   X.applyFocus = function (d) {
     var f = (d && d.f) || {};
@@ -174,8 +187,8 @@
   // ---------- run ----------
   X.before = function (C) {
     var d = C.data || {};
-    X.keyify(); X.keyLinks(); X.keyGalleries();
-    X.applyGalleries(d); X.applyLinks(d); X.applyFocus(d);
+    X.keyify(); X.keyLinks(); X.keyGalleries(); X.keySources();
+    X.applyGalleries(d); X.applyLinks(d); X.applyFocus(d); X.applySources(d);
   };
   X.after = function (C) {
     // texts the page scripts build (form options, sliders…): key them and apply saved edits as they appear

@@ -376,13 +376,27 @@
   async function pickImage(img) {
     const k = img.getAttribute('data-k');
     const src = img.getAttribute('src') || '';
+    const mob = img.parentElement && img.parentElement.tagName === 'PICTURE' ? img.parentElement.querySelector('source[data-k]') : null;
     const r = await chooseMedia({ title: 'Trocar foto', video: false,
-      extra: '<button class="lbx-btn" id="lbx-foc">Ponto de foco</button><button class="lbx-btn" id="lbx-back">Voltar à foto original</button>',
+      extra: (mob ? '<button class="lbx-btn" id="lbx-mob">Trocar a foto do celular</button>' : '') + '<button class="lbx-btn" id="lbx-foc">Ponto de foco</button><button class="lbx-btn" id="lbx-back">Voltar à foto original</button>',
       onReady: (m, close) => {
         m.querySelector('#lbx-back').onclick = () => {
           all(k).forEach((x) => { x.src = x.__lbo || x.src; });
           if (data.i && data.i[k]) ch.i[k] = null; else delete ch.i[k];
           upd(); close();
+        };
+        if (mob) m.querySelector('#lbx-mob').onclick = async () => {
+          close();
+          const mk = mob.getAttribute('data-k');
+          const r2 = await chooseMedia({ title: 'Foto do celular (vertical)', video: false,
+            extra: '<button class="lbx-btn" id="lbx-mback">Voltar à original do celular</button>',
+            onReady: (m2, close2) => { m2.querySelector('#lbx-mback').onclick = () => {
+              D.querySelectorAll('source[data-k="' + mk + '"]').forEach((x) => { if (x.__lbo) x.setAttribute('srcset', x.__lbo); });
+              if (data.i && data.i[mk]) ch.i[mk] = null; else delete ch.i[mk]; upd(); close2();
+            }; } });
+          if (!r2 || r2.t !== 'i') return;
+          D.querySelectorAll('source[data-k="' + mk + '"]').forEach((x) => { x.setAttribute('srcset', r2.u); });
+          ch.i[mk] = r2.u; upd(); toast('Foto do celular trocada nas duas versões do site');
         };
         m.querySelector('#lbx-foc').onclick = async () => {
           close();
@@ -396,7 +410,7 @@
     if (!r) return;
     if (r.t === 'v') return toast('Vídeo só entra em galerias. Use “Organizar galeria”.');
     all(k).forEach((x) => { if (x.__lbo == null) x.__lbo = x.getAttribute('src'); x.src = r.u; x.removeAttribute('srcset'); x.removeAttribute('sizes'); x.classList.add('lbx-ch'); });
-    ch.i[k] = r.u; upd(); toast('Foto trocada nas duas versões do site');
+    ch.i[k] = r.u; upd(); toast(mob ? 'Foto do computador trocada. No celular aparece a outra: use “Trocar a foto do celular”.' : 'Foto trocada nas duas versões do site', mob ? 7000 : 3500);
   }
 
   // ---------- destino dos links ----------
