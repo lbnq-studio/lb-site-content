@@ -132,13 +132,13 @@
 .ob .dn p{margin:0;font-size:17px;color:#cfd0cb}
 .ob-ph{padding:clamp(48px,8vh,96px) var(--g) clamp(8px,2vh,24px)}
 .ob-fig{margin:0;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:21/9;background:#1a1a1a}
-.ob-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ob-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
 .ob-steps{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--line)}
 .ob-steps li{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--mut);cursor:pointer;transition:color .4s}
 .ob-steps li .lab{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);font-size:10px;letter-spacing:.04em;transition:background .4s,border-color .4s,color .4s}
 .ob-steps li.on{color:var(--ink)}.ob-steps li.on .lab{border-color:var(--ink);color:var(--ink)}
-.ob-steps li.done{color:var(--ink)}.ob-steps li.done .lab{background:var(--ink);border-color:var(--ink);color:#121212;font-size:0}
-.ob-steps li.done .lab::after{content:"";width:8px;height:4px;border-left:1.6px solid #121212;border-bottom:1.6px solid #121212;transform:translateY(-1px) rotate(-45deg)}
+.ob-steps li.done{color:var(--ink)}.ob-steps li.done .lab{background:var(--ink);border-color:var(--ink);color:#121212;font-size:0;line-height:0}
+.ob-steps li.done .lab::after{content:"";width:8px;height:4px;border-left:1.6px solid #121212;border-bottom:1.6px solid #121212;transform:translate(.5px,-1.5px) rotate(-45deg)}
 .ob .fld label.ck{display:flex;align-items:flex-start;gap:14px;cursor:pointer;font-size:15px;line-height:1.5;color:#cfd0cb;text-transform:none;letter-spacing:0}
 .ob .ck input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;min-height:0;margin:1px 0 0;padding:0;border:1px solid rgba(236,236,232,.35);border-radius:6px;background:transparent;display:grid;place-items:center;cursor:pointer;transition:background .3s,border-color .3s}
 .ob .ck input::after{content:"";width:9px;height:5px;border-left:1.6px solid #121212;border-bottom:1.6px solid #121212;transform:translateY(-1px) rotate(-45deg);opacity:0}
