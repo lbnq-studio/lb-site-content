@@ -64,7 +64,7 @@
         dlab: 'Details received', dsteps: [['Details', 'Received'], ['Contract', 'Signed online, by email'], ['Call sheet', 'Before the shoot'], ['Payment', 'As agreed in the contract']], dhelp: 'Something wrong?', nobook: 'If you have a book or composite, feel free to email it to me later.',
         sets: [
           ['About you', [['first', 'First name', 1, 'given-name'], ['last', 'Last name', 1, 'family-name'], ['email', 'Email', 1, 'email', 'email'], ['phone', 'Phone / WhatsApp', 1, 'tel', 'tel'], ['cpf', 'CPF / Tax ID', 1], ['birth', 'Birth date', 1, 'bday', 'date'], ['address', 'Full address', 1, 'street-address', 'area'], ['city', 'City / State / Country', 1, 'address-level2'], ['emergency', 'Emergency contact (name and phone)', 1], ['diet', 'Dietary restrictions or allergies', 0]]],
-          ['Your work', [['role', 'Role / Occupation', 1, 'organization-title'], ['agency', 'Agency / Rep / Company name', 0, 'organization'], ['cnpj', 'CNPJ / Business tax ID (VAT, TIN, EIN)', 0], ['site', 'Portfolio, website or Instagram', 1, 'url'], ['model', 'I’m a model or athlete', 0, '', 'toggle', [['height', 'Height (cm)', '170', 'cm'], ['top', 'Top / T-shirt', 'XS, S, M, L, XL'], ['bottom', 'Pants / bottom', 'US 6, EU 38'], ['shoe', 'Shoe size', 'US 8, EU 38'], ['bust', 'Bust / chest (cm)', '', 'cm'], ['waist', 'Waist (cm)', '', 'cm'], ['hips', 'Hips (cm)', '', 'cm']]]]],
+          ['Your work', [['role', 'Role / Occupation', 1, 'organization-title'], ['agency', 'Agency / Rep / Company name', 0, 'organization'], ['cnpj', 'CNPJ / Business tax ID (VAT, TIN, EIN)', 0], ['site', 'Portfolio, website or Instagram', 1, 'url'], ['model', 'I’m a model or athlete', 0, '', 'toggle', [['height', 'Height (cm)', '170', 'cm'], ['top', 'Top / T-shirt', 'XS to XL'], ['bottom', 'Pants / bottom', 'US 6, EU 38'], ['shoe', 'Shoe size', 'US 8, EU 38'], ['bust', 'Bust / chest (cm)', '', 'cm'], ['waist', 'Waist (cm)', '', 'cm'], ['hips', 'Hips (cm)', '', 'cm']]]]],
           ['Payment', [['pix', 'PIX key or how you get paid', 1, '', '', 'Outside Brazil, write PayPal, Wise or bank transfer'], ['bank', 'Bank details (bank, branch, account / IBAN)', 0]]],
           ['Book', [['files', 'Book / Composite / Business presentation', 0, '', 'file']]]
         ]
@@ -86,7 +86,7 @@
         dlab: 'Cadastro recebido', dsteps: [['Cadastro', 'Recebido'], ['Contrato', 'Assinatura online, por e-mail'], ['Ordem do dia', 'Antes da produção'], ['Pagamento', 'Como combinado no contrato']], dhelp: 'Algo errado?', nobook: 'Se tiver book ou composite, pode me mandar depois por e-mail.',
         sets: [
           ['Sobre você', [['first', 'Nome', 1, 'given-name'], ['last', 'Sobrenome', 1, 'family-name'], ['email', 'E-mail', 1, 'email', 'email'], ['phone', 'Telefone / WhatsApp', 1, 'tel', 'tel'], ['cpf', 'CPF', 1], ['birth', 'Data de nascimento', 1, 'bday', 'date'], ['address', 'Endereço completo', 1, 'street-address', 'area'], ['city', 'Cidade / estado', 1, 'address-level2'], ['emergency', 'Contato de emergência (nome e telefone)', 1], ['diet', 'Restrição alimentar ou alergia', 0]]],
-          ['Seu trabalho', [['role', 'Função / profissão', 1, 'organization-title'], ['agency', 'Agência / representante / empresa', 0, 'organization'], ['cnpj', 'CNPJ', 0], ['site', 'Portfólio, site ou Instagram', 1, 'url'], ['model', 'Sou modelo ou atleta', 0, '', 'toggle', [['height', 'Altura (cm)', '170', 'cm'], ['top', 'Top / camiseta', 'PP, P, M, G, GG'], ['bottom', 'Calça / bottom', '38'], ['shoe', 'Calçado', '37'], ['bust', 'Busto / tórax (cm)', '', 'cm'], ['waist', 'Cintura (cm)', '', 'cm'], ['hips', 'Quadril (cm)', '', 'cm']]]]],
+          ['Seu trabalho', [['role', 'Função / profissão', 1, 'organization-title'], ['agency', 'Agência / representante / empresa', 0, 'organization'], ['cnpj', 'CNPJ', 0], ['site', 'Portfólio, site ou Instagram', 1, 'url'], ['model', 'Sou modelo ou atleta', 0, '', 'toggle', [['height', 'Altura (cm)', '170', 'cm'], ['top', 'Top / camiseta', 'PP a GG'], ['bottom', 'Calça / bottom', '38'], ['shoe', 'Calçado', '37'], ['bust', 'Busto / tórax (cm)', '', 'cm'], ['waist', 'Cintura (cm)', '', 'cm'], ['hips', 'Quadril (cm)', '', 'cm']]]]],
           ['Pagamento', [['pix', 'Chave PIX', 1], ['bank', 'Banco, agência e conta', 0, '', '', 'Opcional, se preferir transferência']]],
           ['Book', [['files', 'Book / composite / apresentação', 0, '', 'file']]]
         ]
@@ -145,7 +145,7 @@
 .ob .fld label.ck input:checked{background:var(--ink);border-color:var(--ink)}.ob .fld label.ck input:checked::after{opacity:1}
 .ob .fld label.ck input:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 .ob .fld.bad .ck input{border-color:#e6b3a7}
-.ob .sub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 20px;grid-column:1/-1;padding:18px;border:1px solid var(--line);border-radius:12px}
+.ob .sub{display:grid;align-items:end;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 20px;grid-column:1/-1;padding:18px;border:1px solid var(--line);border-radius:12px}
 .ob .sub[hidden]{display:none}
 .ob .unit{position:relative}.ob .unit input{padding-right:46px}.ob .unit span{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--mut);pointer-events:none}
 .ob .found{color:#a9d8b0}
