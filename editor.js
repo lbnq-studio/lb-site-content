@@ -110,8 +110,8 @@
     <b>Editor do site</b><span class="lbx-mut">· página em ${NAME[L]}</span>
     <span class="sp"></span>
     <span class="lbx-mut" id="lbx-n">Nenhuma mudança</span>
-    <button class="lbx-btn" id="lbx-hid" title="Textos que o código monta, como as opções do formulário">Textos escondidos</button>
-    <button class="lbx-btn" id="lbx-aud" title="Destaca em vermelho o que ainda não dá para editar">Ver o que não edita</button>
+    <button class="lbx-btn" id="lbx-hid" title="Textos que o código monta, como as opções do formulário">Escondidos</button>
+    <button class="lbx-btn" id="lbx-aud" title="Destaca em vermelho o que ainda não dá para editar">Não editáveis</button>
     <button class="lbx-btn" id="lbx-other">Ver em ${NAME[O]}</button>
     <button class="lbx-btn" id="lbx-drop" disabled>Descartar</button>
     <button class="lbx-btn pri" id="lbx-pub" disabled>Publicar</button>

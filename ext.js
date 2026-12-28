@@ -10,8 +10,9 @@
 
   function L() { return W.LBC; }
   function scope() { var s = D.getElementById('lb-sqs'); var r = []; if (s) { for (var n = s.nextElementSibling; n; n = n.nextElementSibling) r.push(n); } return r.length ? r : [D.body]; }
-  function hash(s) { return L().hash(s); }
-  function norm(s) { return L().norm(s); }
+  function hash(s) { var x = 2166136261; for (var i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return (x >>> 0).toString(36); }
+  function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
+  function setImg(el, u) { if (el.getAttribute('src') !== u) { el.src = u; el.removeAttribute('srcset'); el.removeAttribute('sizes'); } }
 
   // page and link identity, the same in English and Portuguese
   function pageId(p) {
@@ -133,7 +134,7 @@
       X.watchVideo(v);
     } else {
       if (m.tagName === 'VIDEO') { var im = D.createElement('img'); im.className = m.className; m.parentNode.replaceChild(im, m); m = im; }
-      L().setImg(m, it.u); m.removeAttribute('data-k'); m.loading = 'lazy';
+      setImg(m, it.u); m.removeAttribute('data-k'); m.loading = 'lazy';
       if (it.f) m.style.objectPosition = it.f;
     }
     if (slot !== m && ar) { slot.style.aspectRatio = ar; slot.setAttribute('data-ar', 'h'); }
