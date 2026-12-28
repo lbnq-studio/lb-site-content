@@ -10,7 +10,9 @@
   const data = C.data || { t: { en: {}, pt: {} }, i: {}, p: { en: [], pt: [] } };
   const pending = new Set(((data.p || {})[L]) || []);
   const ch = { t: { en: {}, pt: {} }, i: {}, p: { en: {}, pt: {} } };
-  let key = sessionStorage.getItem('lbk') || '';
+  const KEEP = 30 * 864e5;
+  let key = (() => { try { const o = JSON.parse(localStorage.getItem('lbk') || 'null'); return o && o.t > Date.now() - KEEP ? o.k : ''; } catch (_) { return ''; } })();
+  const saveKey = (k) => { try { k ? localStorage.setItem('lbk', JSON.stringify({ k, t: Date.now() })) : localStorage.removeItem('lbk'); } catch (_) {} };
   let count = 0;
 
   // ---------- estilo ----------
@@ -45,6 +47,12 @@
   .lbx-mod{position:fixed;inset:0;z-index:2147483002;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:20px}
   .lbx-box{background:#151515;border:1px solid #333;border-radius:16px;padding:22px;width:min(760px,100%);max-height:86vh;overflow:auto}
   .lbx-box h3{margin:0 0 6px;font-size:18px;font-weight:500}
+  .lbx-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .lbx-tabs button{font:inherit;font-size:13px;padding:7px 14px;border-radius:999px;border:1px solid #444;background:none;color:inherit;cursor:pointer}
+  .lbx-tabs button.on{background:#f2f0ea;color:#121212;border-color:#f2f0ea}
+  .lbx-tabs small{opacity:.6;margin-left:6px}
+  .lbx-grid figure{margin:0;cursor:pointer}
+  .lbx-grid figcaption{font-size:11px;opacity:.6;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .lbx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:14px}
   .lbx-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent}
   .lbx-grid img:hover{border-color:#e9c46a}
@@ -123,7 +131,7 @@
       m.querySelector('form').onsubmit = (e) => {
         e.preventDefault(); key = inp.value; m.querySelector('#lbx-err').textContent = 'Conferindo...';
         post('auth').then((r) => {
-          if (r.ok) { sessionStorage.setItem('lbk', key); m.remove(); res(); }
+          if (r.ok) { saveKey(key); m.remove(); res(); }
           else m.querySelector('#lbx-err').textContent = r.error === 'locked' ? 'Muitas tentativas. Tente de novo em 1 hora.' : 'Senha errada.';
         }).catch(() => { m.querySelector('#lbx-err').textContent = 'Sem conexão com o servidor.'; });
       };
@@ -203,26 +211,29 @@
   D.addEventListener('focusout', (e) => { if (cur && e.target === cur && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.lbx-pan'))) setTimeout(() => { if (cur === e.target) stopEdit(); }, 120); }, true);
 
   // ---------- fotos ----------
-  let gallery = null;
-  async function siteImages() {
-    if (gallery) return gallery;
-    const pages = ['/', '/work', '/about', '/contact', '/links', '/work/sofia-gamboa085', '/work/linus', '/work/kouda-krios', '/work/moleskine-cahier'];
+  // a biblioteca do Squarespace, por pasta (library.json no GitHub)
+  const LIB = 'https://raw.githubusercontent.com/lbnq-studio/lb-site-content/main/library.json';
+  let library = null;
+  async function getLibrary() {
+    if (library) return library;
+    try { library = await (await fetch(LIB + '?v=' + Math.floor(Date.now() / 6e4))).json(); } catch (_) { library = { folders: [] }; }
+    return library;
+  }
+  const libUrl = (lib, it) => `https://images.squarespace-cdn.com/content/${lib}/${it[0]}/${encodeURIComponent(it[1] || 'foto')}`;
+  function pageImages() {
     const set = new Set();
-    D.querySelectorAll('img').forEach((i) => { const s = i.getAttribute('src'); if (s && /squarespace-cdn\.com/.test(s)) set.add(s); });
-    await Promise.all(pages.map((p) => fetch(p).then((r) => r.text()).then((h) => {
-      (h.match(/https:\/\/images\.squarespace-cdn\.com\/[^"'\s)]+/g) || []).forEach((u) => { if (!/format=\d+w|\?format/.test(u) || true) set.add(u.replace(/&amp;/g, '&')); });
-    }).catch(() => {})));
-    gallery = [...set].filter((u) => /\.(jpe?g|png|webp)(\?|$)/i.test(u));
-    return gallery;
+    D.querySelectorAll('img').forEach((i) => { const s = i.getAttribute('src'); if (s && /images\.squarespace-cdn\.com/.test(s)) set.add(s.split('?')[0]); });
+    return [...set];
   }
   async function pickImage(img) {
     const k = img.getAttribute('data-k');
-    const m = $(`<div class="lbx-mod"><div class="lbx-box">
+    const m = $(`<div class="lbx-mod"><div class="lbx-box" style="width:min(960px,94vw)">
       <h3>Trocar foto</h3>
-      <p class="lbx-mut" style="margin:0">Escolha uma foto do site ou cole o link de uma foto que você subiu na biblioteca do Squarespace.</p>
+      <p class="lbx-mut" style="margin:0">Escolha uma foto da biblioteca do Squarespace, por pasta, ou cole o link de uma foto.</p>
       <div class="lbx-row"><input placeholder="https://images.squarespace-cdn.com/..." style="flex:1"><button class="lbx-btn pri" id="lbx-link">Usar link</button></div>
       <div class="lbx-row"><button class="lbx-btn" id="lbx-back">Voltar à foto original</button><button class="lbx-btn" id="lbx-cancel">Cancelar</button></div>
-      <div class="lbx-grid"><p class="lbx-mut">Carregando fotos...</p></div></div></div>`);
+      <div class="lbx-tabs"></div>
+      <div class="lbx-grid"><p class="lbx-mut">Carregando a biblioteca...</p></div></div></div>`);
     D.body.appendChild(m);
     const close = () => m.remove();
     const use = (u) => {
@@ -233,15 +244,37 @@
     m.addEventListener('click', (e) => { if (e.target === m) close(); });
     m.querySelector('#lbx-link').onclick = () => { const u = m.querySelector('input').value.trim(); if (!/^https:\/\//.test(u)) return toast('Cole um link que comece com https://'); use(u); };
     m.querySelector('#lbx-back').onclick = () => {
-      const o = img.__lbo || img.getAttribute('src');
       all(k).forEach((x) => { x.src = x.__lbo || x.src; });
       if (data.i && data.i[k]) ch.i[k] = null; else delete ch.i[k];
-      upd(); close(); void o;
+      upd(); close();
     };
-    const list = await siteImages();
-    const grid = m.querySelector('.lbx-grid'); grid.innerHTML = '';
-    list.forEach((u) => { const t = D.createElement('img'); t.loading = 'lazy'; t.src = u + (u.includes('?') ? '&' : '?') + 'format=300w'; t.onclick = () => use(u); grid.appendChild(t); });
-    if (!list.length) grid.innerHTML = '<p class="lbx-mut">Não encontrei fotos. Use um link.</p>';
+    const lib = await getLibrary();
+    const tabs = [{ name: 'Nesta página', type: 'image', urls: pageImages() }].concat((lib.folders || []).map((f) => ({ name: f.name, type: f.type, urls: f.type === 'image' ? f.items.map((it) => libUrl(lib.lib, it)) : [], items: f.items })));
+    const bar2 = m.querySelector('.lbx-tabs'), grid = m.querySelector('.lbx-grid');
+    const show = (t, btn) => {
+      bar2.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === btn));
+      grid.innerHTML = '';
+      if (t.type === 'video') {
+        grid.innerHTML = '<p class="lbx-mut" style="grid-column:1/-1">Vídeos da biblioteca: ' + t.items.map((it) => it[1]).join(', ') + '. A troca de vídeo ainda não está no editor.</p>';
+        return;
+      }
+      const frag = D.createDocumentFragment();
+      t.urls.forEach((u) => {
+        const f = D.createElement('figure'), i = D.createElement('img'), c = D.createElement('figcaption');
+        i.loading = 'lazy'; i.src = u + '?format=300w'; i.onerror = () => f.remove();
+        c.textContent = decodeURIComponent(u.split('/').pop()) === 'foto' ? '' : decodeURIComponent(u.split('/').pop());
+        f.append(i, c); f.onclick = () => use(u); frag.appendChild(f);
+      });
+      grid.appendChild(frag);
+      if (!t.urls.length) grid.innerHTML = '<p class="lbx-mut">Nada aqui.</p>';
+    };
+    tabs.forEach((t, n) => {
+      const b = D.createElement('button'); b.type = 'button';
+      b.innerHTML = t.name + '<small>' + (t.type === 'video' ? t.items.length : t.urls.length) + '</small>';
+      b.onclick = () => show(t, b); bar2.appendChild(b);
+      if (n === 1) show(t, b);
+    });
+    if (tabs.length === 1) show(tabs[0], bar2.firstChild);
   }
 
   // ---------- publicar ----------
@@ -258,7 +291,7 @@
       setTimeout(() => location.reload(), 1800);
     } catch (e) {
       toast(e.message === 'auth' ? 'A senha expirou. Entre de novo e publique.' : 'Não consegui publicar (' + e.message + '). Tente de novo.', 6000);
-      if (e.message === 'auth') { sessionStorage.removeItem('lbk'); key = ''; login(); }
+      if (e.message === 'auth') { saveKey(''); key = ''; login(); }
     } finally { btn.textContent = 'Publicar'; upd(); }
   };
 
