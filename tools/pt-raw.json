@@ -1,0 +1,192 @@
+{
+"_all": [
+[
+"'Close menu'",
+"'Fechar menu'"
+],
+[
+"'Open menu'",
+"'Abrir menu'"
+]
+],
+"home": [
+[
+"ind: 'Lifestyle & Footwear'",
+"ind: 'Lifestyle e calçados'"
+],
+[
+"ind: 'Outdoor & Drinkware'",
+"ind: 'Outdoor e garrafas térmicas'"
+],
+[
+"ind: 'Jewelry & Fashion'",
+"ind: 'Joias e moda'"
+],
+[
+"'A coastal lifestyle editorial about color, comfort and nature.'",
+"'Um editorial lifestyle no litoral sobre cor, conforto e natureza.'"
+],
+[
+"'Product in use, for real, on the trails and coast of Ilhabela.'",
+"'Produto em uso, de verdade, nas trilhas e na costa de Ilhabela.'"
+],
+[
+"'A jewelry editorial built on unexpected textures and contrasts.'",
+"'Um editorial de joias construído com texturas e contrastes inesperados.'"
+],
+[
+"'Woman in a yellow cardigan and Linus sandals on a white garden bench'",
+"'Mulher de cardigã amarelo e sandálias Linus num banco branco de jardim'"
+],
+[
+"'Woman in green activewear holding up a white Kouda bottle in the forest'",
+"'Mulher de roupa esportiva verde segurando uma garrafa Kouda branca na mata'"
+],
+[
+"'Model in a black long-sleeve top and shell necklace on coastal rocks'",
+"'Modelo de blusa preta de manga longa e colar de conchas nas pedras do litoral'"
+],
+[
+"aria-label=\"Explore project ${p.name}\"",
+"aria-label=\"Ver projeto ${p.name}\""
+],
+[
+"<dt class=\"lab\">Scope</dt><dd>Creative direction, production &amp; photography</dd>",
+"<dt class=\"lab\">Escopo</dt><dd>Direção criativa, produção e fotografia</dd>"
+],
+[
+"href=\"${p.href}\">Explore project <i>",
+"href=\"${p.href}\">Ver projeto <i>"
+],
+[
+"href: '/work/",
+"href: '/br/work/"
+]
+],
+"contact": [
+[
+"'Launch a new season or collection'",
+"'Lançar uma nova temporada ou coleção'"
+],
+[
+"'Show the product in real use'",
+"'Mostrar o produto em uso de verdade'"
+],
+[
+"'Ads and product pages that sell'",
+"'Anúncios e páginas de produto que vendem'"
+],
+[
+"'Put a destination or experience on the map'",
+"'Colocar um destino ou uma experiência no mapa'"
+],
+[
+"'Content all year, with one visual direction'",
+"'Conteúdo o ano todo, com uma direção visual'"
+],
+[
+"'Not sure yet, help me figure it out'",
+"'Ainda não sei, quero ajuda para definir'"
+],
+[
+"['Photo', 'Film', 'Both']",
+"['Foto', 'Vídeo', 'Os dois']"
+],
+[
+"'I know what I want, I just need someone to execute it'",
+"'Eu sei o que quero, só preciso de alguém para executar'"
+],
+[
+"'I have some ideas but need help refining them'",
+"'Tenho algumas ideias, mas preciso de ajuda para lapidar'"
+],
+[
+"'Manage the creative direction from my references'",
+"'Conduza a direção criativa a partir das minhas referências'"
+],
+[
+"'I love your style, do what you do best'",
+"'Gosto muito do seu estilo, faça o que você faz de melhor'"
+],
+[
+"['Brazil','BR'",
+"['Brasil','BR'"
+],
+[
+"['United States','US'",
+"['Estados Unidos','US'"
+],
+[
+"['Mexico','MX'",
+"['México','MX'"
+],
+[
+"['Spain','ES'",
+"['Espanha','ES'"
+],
+[
+"['United Kingdom','GB'",
+"['Reino Unido','GB'"
+],
+[
+"['Germany','DE'",
+"['Alemanha','DE'"
+],
+[
+"['France','FR'",
+"['França','FR'"
+],
+[
+"['Italy','IT'",
+"['Itália','IT'"
+],
+[
+"['Canada','CA'",
+"['Canadá','CA'"
+],
+[
+"['Australia','AU'",
+"['Austrália','AU'"
+],
+[
+"['Other','',",
+"['Outro','',"
+],
+[
+"'Number with area code'",
+"'Número com DDD'"
+],
+[
+"'Area code + number'",
+"'DDD + número'"
+],
+[
+"'Full number with country code'",
+"'Número completo com código do país'"
+],
+[
+"|| 'there'",
+"|| ''"
+],
+[
+"class=\"ul\" href=\"/br/contact\"",
+"class=\"ul\" href=\"/contact\" hreflang=\"en\""
+]
+],
+"links": [
+[
+"<b class=\"sf\">Pedir um orçamento</b><small>Prefere conversar em português? Fale comigo</small>",
+"<b class=\"sf\">Request a quote</b><small>Prefer English? Talk to me</small>"
+],
+[
+"href=\"/br/contact?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=links&amp;utm_content=orcamento-br\"",
+"href=\"/contact?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=links&amp;utm_content=quote-en\" hreflang=\"en\""
+]
+],
+"thxbr": [
+[
+"/br/thx-deposit-br\"",
+"/br/thx-deposit\""
+]
+]
+}
