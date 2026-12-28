@@ -108,7 +108,7 @@
 .ob form:focus-within fieldset:not(:focus-within) legend{opacity:.45}
 .ob fieldset:focus-within legend .lab{border-color:var(--ink);color:var(--ink)}
 .ob fieldset.done legend .lab{background:var(--ink);border-color:var(--ink);color:#121212;font-size:0}
-.ob fieldset.done legend .lab::after{content:"";width:9px;height:5px;border-left:1.6px solid #121212;border-bottom:1.6px solid #121212;transform:translateY(-1px) rotate(-45deg)}
+.ob legend .lab{position:relative}.ob fieldset.done legend .lab::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:5px;border-left:1.6px solid #121212;border-bottom:1.6px solid #121212;transform:translate(-50%,-70%) rotate(-45deg)}
 .ob .row{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px}
 .ob .fld{display:flex;flex-direction:column;gap:6px;min-width:0}.ob .fld.wide{grid-column:1/-1}
 .ob .fld label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
@@ -138,12 +138,12 @@
 .ob-steps li .lab{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);font-size:10px;letter-spacing:.04em;transition:background .4s,border-color .4s,color .4s}
 .ob-steps li.on{color:var(--ink)}.ob-steps li.on .lab{border-color:var(--ink);color:var(--ink)}
 .ob-steps li.done{color:var(--ink)}.ob-steps li.done .lab{background:var(--ink);border-color:var(--ink);color:#121212;font-size:0;line-height:0}
-.ob-steps li.done .lab::after{content:"";width:8px;height:4px;border-left:1.6px solid #121212;border-bottom:1.6px solid #121212;transform:translate(.5px,-1.5px) rotate(-45deg)}
+.ob-steps li .lab{position:relative}.ob-steps li.done .lab::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:4px;border-left:1.6px solid #121212;border-bottom:1.6px solid #121212;transform:translate(-50%,-70%) rotate(-45deg)}
 .ob .fld label.ck{display:flex;align-items:flex-start;gap:14px;cursor:pointer;font-size:15px;line-height:1.5;color:#cfd0cb;text-transform:none;letter-spacing:0}
-.ob .ck input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;min-height:0;margin:1px 0 0;padding:0;border:1px solid rgba(236,236,232,.35);border-radius:6px;background:transparent;display:grid;place-items:center;cursor:pointer;transition:background .3s,border-color .3s}
-.ob .ck input::after{content:"";width:9px;height:5px;border-left:1.6px solid #121212;border-bottom:1.6px solid #121212;transform:translateY(-1px) rotate(-45deg);opacity:0}
-.ob .ck input:checked{background:var(--ink);border-color:var(--ink)}.ob .ck input:checked::after{opacity:1}
-.ob .ck input:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.ob .fld label.ck input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;min-height:0;margin:1px 0 0;padding:0;border:1px solid rgba(236,236,232,.35);border-radius:6px;background:transparent;display:grid;place-items:center;cursor:pointer;transition:background .3s,border-color .3s}
+.ob .fld label.ck input::after{content:"";width:9px;height:5px;border-left:1.6px solid #121212;border-bottom:1.6px solid #121212;transform:translateY(-1px) rotate(-45deg);opacity:0}
+.ob .fld label.ck input:checked{background:var(--ink);border-color:var(--ink)}.ob .fld label.ck input:checked::after{opacity:1}
+.ob .fld label.ck input:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 .ob .fld.bad .ck input{border-color:#e6b3a7}
 .ob .sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 20px;grid-column:1/-1;padding:18px;border:1px solid var(--line);border-radius:12px}
 .ob .sub[hidden]{display:none}
@@ -159,7 +159,7 @@
 .ob .dn-steps li.nx{color:var(--ink)}.ob .dn-steps li.nx i{border-color:var(--ink)}
 .ob .dn-steps li.nx i::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink);animation:obp 1.8s ease-in-out infinite}
 @keyframes obp{0%,100%{opacity:1}50%{opacity:.25}}
-.ob .dn .dn-help{margin-top:22px;font-size:15px;color:var(--mut)}.ob .dn .dn-help a{color:var(--ink)}
+.ob .dn .dn-help{margin-top:22px;font-size:15px;color:var(--mut)}.ob .dn .dn-help a{color:var(--ink);text-transform:none;letter-spacing:0;font-size:15px}
 .ob .dn #ob-nobook{margin-top:10px}
 /* Safari: keep the topo texture and the sticky column on their own layers so scrolling doesn't repaint them */
 .is-safari .kit-topo::before{-webkit-transform:translateZ(0);transform:translateZ(0)}
