@@ -1,0 +1,188 @@
+// LB site extensions, loaded by the page runtime (and by the editor) from GitHub.
+// Applies what the runtime itself doesn't: link targets (h), galleries (g), focus points (f),
+// and gives an editing key to every text the page code didn't mark.
+// Changes here go live on every page without pasting the pages again.
+(function (W) {
+  var D = document;
+  var INLINE = { EM: 1, I: 1, B: 1, STRONG: 1, BR: 1, A: 1, SUP: 1, SUB: 1, U: 1 };
+  var SKIP = 'script,style,noscript,svg,template,textarea,input,select,option,.lang,.ld,[data-k-skip],[class^="lbx"],[id^="lbx"]';
+  var X = {};
+
+  function L() { return W.LBC; }
+  function scope() { var s = D.getElementById('lb-sqs'); var r = []; if (s) { for (var n = s.nextElementSibling; n; n = n.nextElementSibling) r.push(n); } return r.length ? r : [D.body]; }
+  function hash(s) { return L().hash(s); }
+  function norm(s) { return L().norm(s); }
+
+  // page and link identity, the same in English and Portuguese
+  function pageId(p) {
+    p = (p || location.pathname).replace(/\/+$/, '') || '/';
+    if (p === '/br' || p === '/br/inicio' || p === '/home-new') return '/';
+    if (p.indexOf('/br/') === 0) p = p.slice(3);
+    return p.replace(/-br$/, '');
+  }
+  function normHref(h) {
+    if (!h) return '';
+    if (/^https?:\/\/(www\.)?lucasbianque\.com\.br/.test(h)) h = h.replace(/^https?:\/\/(www\.)?lucasbianque\.com\.br/, '') || '/';
+    if (h.charAt(0) === '/') { var q = h.split(/([?#].*)/); return pageId(q[0]) + (q[1] || ''); }
+    return h;
+  }
+  X.pageId = pageId; X.normHref = normHref;
+  // a link saved in English form, written for the current language
+  X.localHref = function (h) {
+    if (L().lang !== 'pt' || !h || h.charAt(0) !== '/') return h;
+    var q = h.split(/([?#].*)/), p = q[0] || '/';
+    if (/^\/thx-deposit$/.test(p)) p = '/thx-deposit-br';
+    else p = p === '/' ? '/br/inicio' : '/br' + p;
+    return p + (q[1] || '');
+  };
+
+  // ---------- texts without a key ----------
+  function qualifies(el) {
+    if (!norm(el.textContent)) return false;
+    var all = el.getElementsByTagName('*');
+    for (var i = 0; i < all.length; i++) if (!INLINE[all[i].tagName]) return false;
+    return true;
+  }
+  function trivial(s) { return s.length < 2 || /^[\d\s\/·()→←↓↑+×—–.:%,#*-]+$/.test(s); }
+  X.keyify = function (roots) {
+    var made = 0;
+    (roots || scope()).forEach(function (root) {
+      var walker = D.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [], n;
+      while ((n = walker.nextNode())) list.push(n);
+      list.forEach(function (t) {
+        var s = norm(t.nodeValue); if (trivial(s)) return;
+        var p = t.parentElement; if (!p || p.closest('[data-k]') || p.closest(SKIP)) return;
+        // climb to the outermost element that holds only this kind of text
+        var best = null;
+        for (var a = p; a && a !== root.parentElement; a = a.parentElement) {
+          if (a.closest(SKIP)) { best = null; break; }
+          if (qualifies(a)) best = a; else break;
+        }
+        if (best && !best.hasAttribute('data-k')) { best.setAttribute('data-k', 't' + hash(norm(best.textContent))); made++; return; }
+        if (!best) { // loose text beside other elements: wrap it
+          var sp = D.createElement('span'); sp.setAttribute('data-k', 't' + hash(s)); sp.className = 'lbk';
+          var lead = t.nodeValue.match(/^\s*/)[0], tail = t.nodeValue.match(/\s*$/)[0];
+          sp.textContent = t.nodeValue.trim();
+          var frag = D.createDocumentFragment();
+          if (lead) frag.appendChild(D.createTextNode(lead));
+          frag.appendChild(sp);
+          if (tail && tail !== t.nodeValue) frag.appendChild(D.createTextNode(tail));
+          t.parentNode.replaceChild(frag, t); made++;
+        }
+      });
+    });
+    return made;
+  };
+
+  // ---------- links ----------
+  X.keyLinks = function () {
+    var seen = {}, pid = pageId();
+    scope().forEach(function (root) {
+      root.querySelectorAll('a[href]').forEach(function (a) {
+        if (a.closest('.lang') || a.hasAttribute('data-lba')) return;
+        var h = normHref(a.getAttribute('href')); var c = (seen[h] = (seen[h] || 0) + 1);
+        a.setAttribute('data-lba', 'a' + hash(pid + '|' + h + '|' + c));
+        if (a.__lbh == null) a.__lbh = a.getAttribute('href');
+      });
+    });
+  };
+  X.applyLinks = function (d) {
+    var h = (d && d.h) || {};
+    D.querySelectorAll('a[data-lba]').forEach(function (a) {
+      var v = h[a.getAttribute('data-lba')];
+      if (v) { a.setAttribute('href', X.localHref(v)); if (/^https?:/.test(v) && !/lucasbianque\.com\.br/.test(v)) { a.target = '_blank'; a.rel = 'noopener'; } }
+    });
+  };
+
+  // ---------- galleries ----------
+  function media(el) { return el.tagName === 'IMG' || el.tagName === 'VIDEO' ? el : el.querySelector('img,video'); }
+  function isSlot(c) {
+    if (/^(SCRIPT|STYLE)$/.test(c.tagName)) return false;
+    var m = c.tagName === 'IMG' ? [c] : c.querySelectorAll('img,video');
+    if (m.length !== 1) return false;
+    if (c.querySelector && c.querySelector('h1,h2,h3,p')) return false;
+    return true;
+  }
+  X.keyGalleries = function () {
+    var out = [];
+    scope().forEach(function (root) {
+      root.querySelectorAll('*').forEach(function (el) {
+        if (el.hasAttribute('data-lbg') || el.closest('.mq,.flt,[data-k-skip]')) return;
+        var slots = [].filter.call(el.children, isSlot);
+        if (slots.length < 2 || slots.length < el.children.length - 2) return;
+        var keys = slots.map(function (s) { var m = media(s); return m.getAttribute('data-k') || ('i' + hash(m.getAttribute('src') || '')); });
+        var k = 'g' + hash(keys.join('|'));
+        el.setAttribute('data-lbg', k);
+        el.__lbSlots = slots.map(function (s) { return s.cloneNode(true); });
+        el.__lbFirst = slots[0];
+        out.push(el);
+      });
+    });
+    return out;
+  };
+  function isH(it) { return it.r && it.r > 1.15; }
+  function setMedia(slot, it) {
+    var m = media(slot), ar = isH(it) ? '3/2' : '';
+    if (it.t === 'v') {
+      var v = D.createElement('video');
+      v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
+      v.preload = 'none'; if (it.p) v.poster = it.p;
+      v.className = m.className; v.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;' + (it.f ? 'object-position:' + it.f : '');
+      v.setAttribute('data-lbv', it.u);
+      m.parentNode.replaceChild(v, m);
+      X.watchVideo(v);
+    } else {
+      if (m.tagName === 'VIDEO') { var im = D.createElement('img'); im.className = m.className; m.parentNode.replaceChild(im, m); m = im; }
+      L().setImg(m, it.u); m.removeAttribute('data-k'); m.loading = 'lazy';
+      if (it.f) m.style.objectPosition = it.f;
+    }
+    if (slot !== m && ar) { slot.style.aspectRatio = ar; slot.setAttribute('data-ar', 'h'); }
+  }
+  X.applyGalleries = function (d) {
+    var g = (d && d.g) || {};
+    D.querySelectorAll('[data-lbg]').forEach(function (el) {
+      var list = g[el.getAttribute('data-lbg')]; if (!list || !list.length || !el.__lbSlots) return;
+      var tpl = el.__lbSlots, cur = [].filter.call(el.children, isSlot);
+      var anchor = cur.length ? cur[0] : null, parent = el;
+      var before = anchor ? anchor.previousSibling : el.lastChild;
+      cur.forEach(function (c) { c.remove(); });
+      var frag = D.createDocumentFragment();
+      list.forEach(function (it, i) { var s = tpl[i % tpl.length].cloneNode(true); setMedia(s, it); frag.appendChild(s); });
+      if (before && before.parentNode === parent) parent.insertBefore(frag, before.nextSibling); else parent.insertBefore(frag, parent.firstChild);
+    });
+  };
+
+  // ---------- focus points ----------
+  X.applyFocus = function (d) {
+    var f = (d && d.f) || {};
+    D.querySelectorAll('img[data-k]').forEach(function (im) { var v = f[im.getAttribute('data-k')]; if (v) im.style.objectPosition = v; });
+  };
+
+  // ---------- videos (loaded only near the screen; HLS through a small player when needed) ----------
+  var hlsP = null;
+  function hls() { return hlsP || (hlsP = new Promise(function (ok) { var s = D.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.light.min.js'; s.onload = function () { ok(W.Hls); }; s.onerror = function () { ok(null); }; D.head.appendChild(s); })); }
+  function load(v) {
+    if (v.__lbl) return; v.__lbl = 1; var u = v.getAttribute('data-lbv');
+    if (/\.m3u8(\?|$)/.test(u) && !v.canPlayType('application/vnd.apple.mpegurl')) {
+      hls().then(function (H) { if (H && H.isSupported()) { var h = new H(); h.loadSource(u); h.attachMedia(v); v.play().catch(function () {}); } });
+    } else { v.src = u; v.play().catch(function () {}); }
+  }
+  var io = 'IntersectionObserver' in W ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { load(e.target); io.unobserve(e.target); } }); }, { rootMargin: '600px' }) : null;
+  X.watchVideo = function (v) { if (io) io.observe(v); else load(v); };
+
+  // ---------- run ----------
+  X.before = function (C) {
+    var d = C.data || {};
+    X.keyify(); X.keyLinks(); X.keyGalleries();
+    X.applyGalleries(d); X.applyLinks(d); X.applyFocus(d);
+  };
+  X.after = function (C) {
+    // texts the page scripts build (form options, sliders…): key them and apply saved edits as they appear
+    var d = C.data || {}, n = 0;
+    function pass() { if (X.keyify()) C.apply(); X.keyLinks(); X.applyLinks(d); }
+    var mo = 'MutationObserver' in W ? new MutationObserver(function () { if (n++ < 400) pass(); }) : null;
+    setTimeout(pass, 0); setTimeout(pass, 400);
+    if (mo) { scope().forEach(function (r) { mo.observe(r, { childList: true, subtree: true }); }); setTimeout(function () { mo.disconnect(); }, 4000); }
+  };
+  W.LBX = X;
+})(window);
