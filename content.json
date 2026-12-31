@@ -1,5 +1,5 @@
 {
- "v": 1798760476200,
+ "v": 1798761462072,
  "t": {
   "en": {},
   "pt": {
@@ -25,11 +25,11 @@
   }
  },
  "i": {
-  "i137tghr": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/4a2e2920-8ea2-4c29-981c-2204813e9feb/lb-g-0262-2.jpg",
-  "ifji7xt": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/e7315b42-fa23-4fe5-b836-eba0aebc95da/foto",
-  "icmp538": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/614e238e-c955-4b00-9828-88a3ecc838b0/foto",
-  "in2g1in": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/6ded27c1-8c35-4395-8ff3-8368614c805d/foto",
-  "i605h54": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/26e49aad-0880-47bd-b190-7c79f0cc7a9a/lb-p-0025"
+  "i137tghr": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/41bd8846-2c06-4ad6-a7e2-8a76f4f04300/260305-trilha-gravata-0039.jpg",
+  "ifji7xt": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/e7315b42-fa23-4fe5-b836-eba0aebc95da/250521-kouda-ilhabela-0773.jpg",
+  "icmp538": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/3a6a8a9c-b0b4-4bd3-8fbd-332d0f5a0028/260223-sofia-gamboa-krugans-0645.jpg",
+  "in2g1in": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/998e70ce-e198-4b86-8c50-94a78f49af54/261107-via-velo-specialized-social-ride_artbianque-0430_story.jpg",
+  "i605h54": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/7a878883-9130-4300-b5d0-e2e06ff4a9e5/250522-linus-ilhabela-0436.jpg"
  },
  "p": {
   "en": [],
@@ -37,5 +37,10 @@
  },
  "h": {},
  "g": {},
- "f": {}
+ "f": {
+  "icmp538": "50% 63%",
+  "ifji7xt": "52% 27%",
+  "in2g1in": "51% 72%",
+  "i605h54": "54% 87%"
+ }
 }
