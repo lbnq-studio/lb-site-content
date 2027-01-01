@@ -229,9 +229,9 @@
   };
 // versão compacta no computador: encolhe tudo o que tem tamanho fixo em px (letras, espaços, botões) para 85%,
 // como o zoom de 85% do navegador faria, sem mexer nas medidas que as animações usam (vh, vw, %)
-X.compact = function () {
-  // 88% no computador para todo mundo; ?compacto=NN no endereço testa outro valor (100 = tamanho original)
-  var q = location.search.match(/[?&]compacto(?:=(\d{2,3}))?\b/), F = q && q[1] ? Math.min(1, Math.max(0.8, q[1] / 100)) : 0.88;
+X.compact = function (C) {
+  // no computador, 88% em português e 91% em inglês; ?compacto=NN no endereço testa outro valor (100 = tamanho original)
+  var q = location.search.match(/[?&]compacto(?:=(\d{2,3}))?\b/), F = q && q[1] ? Math.min(1, Math.max(0.8, q[1] / 100)) : (C && C.lang === 'pt' ? 0.88 : 0.91);
   if (F >= 1) return;
   var FT = Math.min(1, F + 0.09); // parágrafos sem serifa encolhem menos (1 a 2 px maiores que o resto)
   if (!W.matchMedia || !W.matchMedia('(min-width: 1000px)').matches || D.documentElement.hasAttribute('data-lbz')) return;
@@ -263,7 +263,7 @@ X.compact = function () {
 };
   X.before = function (C) {
     X.ptType(C);
-    X.compact();
+    X.compact(C);
     X.split();
     X.pending(C);
     var d = C.data || {};
