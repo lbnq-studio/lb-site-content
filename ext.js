@@ -138,7 +138,20 @@
       if (it.f) m.style.objectPosition = it.f;
     }
     if (slot !== m && ar) { slot.style.aspectRatio = ar; slot.setAttribute('data-ar', 'h'); }
+    if (!it.r) { var mm = media(slot); if (mm) mm.__lbAuto = 1; }
   }
+  // foto ou vídeo trocado numa galeria: se o arquivo for horizontal, o quadro vira horizontal (e volta a vertical se trocar de novo)
+  function fitSlot(m) {
+    if (!m || !(m.__lbo != null || m.__lbAuto)) return;
+    var slot = m.parentElement; while (slot && slot.parentElement && !slot.parentElement.hasAttribute('data-lbg')) slot = slot.parentElement;
+    if (!slot || !slot.parentElement || slot === m) return;
+    var w = m.naturalWidth || m.videoWidth, h = m.naturalHeight || m.videoHeight; if (!w || !h) return;
+    if (w / h > 1.15) { slot.style.aspectRatio = '3/2'; slot.setAttribute('data-ar', 'h'); }
+    else if (slot.getAttribute('data-ar') === 'h') { slot.style.aspectRatio = ''; slot.removeAttribute('data-ar'); }
+  }
+  function onMedia(e) { var t = e.target; if (t && (t.tagName === 'IMG' || t.tagName === 'VIDEO')) fitSlot(t); }
+  D.addEventListener('load', onMedia, true); D.addEventListener('loadedmetadata', onMedia, true);
+  X.fitAll = function () { D.querySelectorAll('[data-lbg] img, [data-lbg] video').forEach(function (m) { if (m.complete || m.readyState > 0) fitSlot(m); }); };
   X.applyGalleries = function (d) {
     var g = (d && d.g) || {};
     D.querySelectorAll('[data-lbg]').forEach(function (el) {
@@ -225,6 +238,7 @@
   X.after = function (C) {
     // texts the page scripts build (form options, sliders…): key them and apply saved edits as they appear
     var d = C.data || {}, n = 0;
+    setTimeout(X.fitAll, 0);
     function pass() { if (X.keyify()) C.apply(); X.keyLinks(); X.applyLinks(d); }
     var mo = 'MutationObserver' in W ? new MutationObserver(function () { if (n++ < 400) pass(); }) : null;
     setTimeout(pass, 0); setTimeout(pass, 400);

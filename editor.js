@@ -647,7 +647,7 @@
   };
 
   // ---------- começo ----------
-  ensureExt().then(() => { setupGalleries(); });
+  ensureExt().then(() => { setupGalleries(); try { X().fitAll(); } catch (_) {} });
   (key ? post('auth').then((r) => (r.ok ? null : login())).catch(() => login()) : login()).then(() => {
     restoreDraft();
     toast('Clique num texto ou numa foto para editar. Enter salva, Esc cancela.', 5000);
