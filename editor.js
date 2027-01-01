@@ -104,8 +104,8 @@
           const st = c.style, it = /italic/.test(st.fontStyle), bd = /bold|[6-9]00/.test(st.fontWeight);
           if (it || bd) { const nw = D.createElement(it ? 'em' : 'b'); nw.append(...c.childNodes); c.replaceWith(nw); c = nw; tag = nw.tagName; }
         }
-        // itálico do navegador (<i>) vira <em>, que é o itálico com o estilo do site
-        if (tag === 'I') { const nw = D.createElement('em'); nw.append(...c.childNodes); c.replaceWith(nw); c = nw; tag = 'EM'; }
+        // itálico do navegador (<i>) vira <em>, que é o itálico com o estilo do site. As setas dos botões (<i><b>→</b><b>→</b></i>) ficam como estão
+        if (tag === 'I' && !c.querySelector('b')) { const nw = D.createElement('em'); nw.append(...c.childNodes); c.replaceWith(nw); c = nw; tag = 'EM'; }
         if (['EM', 'I', 'B', 'STRONG', 'BR', 'SPAN', 'SMALL', 'A'].includes(tag)) {
           if (tag === 'SPAN' || tag === 'A') { [...c.attributes].forEach((a) => { if (!/^(class|href)$/.test(a.name)) c.removeAttribute(a.name); }); }
           else [...c.attributes].forEach((a) => c.removeAttribute(a.name));
@@ -250,7 +250,10 @@
     if (cur === el) return;
     if (cur) stopEdit();
     cur = el; el.__before = el.innerHTML;
-    el.contentEditable = 'true'; el.classList.add('lbx-on'); el.focus();
+    el.contentEditable = 'true'; el.classList.add('lbx-on');
+    // setas dos botões não são editáveis, para não desmontar o botão
+    el.querySelectorAll('i').forEach((x) => { if (x.querySelector('b')) x.contentEditable = 'false'; });
+    el.focus();
     showTools(el);
     const sel = getSelection(); const r = D.createRange(); r.selectNodeContents(el); r.collapse(false); sel.removeAllRanges(); sel.addRange(r);
   }
