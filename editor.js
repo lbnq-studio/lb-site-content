@@ -565,11 +565,19 @@
     if (cur) stopEdit();
     const btn = bar.querySelector('#lbx-pub'); btn.disabled = true; btn.textContent = 'Publicando...';
     const changes = { t: ch.t, i: ch.i, h: ch.h, g: ch.g, f: ch.f, p: { en: Object.keys(ch.p.en), pt: Object.keys(ch.p.pt) } };
+    const t0 = Date.now();
     try {
       const r = await post('publish', { changes, page: location.pathname });
       if (!r.ok) throw new Error(r.error || 'erro');
+      // keep what was published so this browser shows it right away, while GitHub still serves the old file
+      try {
+        const o = JSON.parse(localStorage.getItem('lbpend') || 'null'), pd = o && Date.now() - o.v < 15 * 60000 ? o : { t: { en: {}, pt: {} }, i: {}, h: {}, g: {}, f: {} };
+        ['en', 'pt'].forEach((l) => Object.assign(pd.t[l], changes.t[l] || {}));
+        ['i', 'h', 'g', 'f'].forEach((k) => Object.assign(pd[k], changes[k] || {}));
+        pd.v = t0; localStorage.setItem('lbpend', JSON.stringify(pd));
+      } catch (_) {}
       Object.assign(ch, { t: { en: {}, pt: {} }, i: {}, p: { en: {}, pt: {} }, h: {}, g: {}, f: {} }); upd();
-      toast('Publicado. Em até 1 minuto aparece para todo mundo.', 6000);
+      toast('Publicado. No seu navegador já aparece. Para os visitantes, em até 5 minutos.', 6000);
       window.removeEventListener('beforeunload', leaving);
       setTimeout(() => location.reload(), 1800);
     } catch (e) {

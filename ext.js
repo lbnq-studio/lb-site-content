@@ -185,7 +185,19 @@
   X.watchVideo = function (v) { if (io) io.observe(v); else load(v); };
 
   // ---------- run ----------
+  // edits published from this browser in the last minutes: GitHub can serve the old content.json for up to
+  // 5 minutes, so the editor keeps what it published and lays it over the file until the file catches up
+  X.pending = function (C) {
+    var d = C.data, p;
+    try { p = JSON.parse(localStorage.getItem('lbpend') || 'null'); } catch (e) { p = null; }
+    if (!p || !d) return;
+    if ((d.v || 0) >= p.v || Date.now() - p.v > 15 * 60000) { try { localStorage.removeItem('lbpend'); } catch (e) {} return; }
+    var put = function (dst, src) { Object.keys(src || {}).forEach(function (k) { if (src[k] === null) delete dst[k]; else dst[k] = src[k]; }); };
+    d.t = d.t || {}; ['en', 'pt'].forEach(function (l) { d.t[l] = d.t[l] || {}; put(d.t[l], (p.t || {})[l]); });
+    ['i', 'h', 'g', 'f'].forEach(function (k) { d[k] = d[k] || {}; put(d[k], p[k]); });
+  };
   X.before = function (C) {
+    X.pending(C);
     var d = C.data || {};
     X.keyify(); X.keyLinks(); X.keyGalleries(); X.keySources();
     X.applyGalleries(d); X.applyLinks(d); X.applyFocus(d); X.applySources(d);
