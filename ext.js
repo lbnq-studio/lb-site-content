@@ -227,7 +227,31 @@
       'html body .h2{font-size:clamp(36px,4.25vw,74px)}html body .hw-l .h2{font-size:clamp(32px,3.35vw,60px)}}';
     D.head.appendChild(st);
   };
+// versão compacta no computador: encolhe tudo o que tem tamanho fixo em px (letras, espaços, botões) para 85%,
+// como o zoom de 85% do navegador faria, sem mexer nas medidas que as animações usam (vh, vw, %)
+X.compact = function () {
+  var F = 0.85;
+  if (!/[?&]compacto\b/.test(location.search)) return; // prévia: só com ?compacto no endereço
+  if (!W.matchMedia || !W.matchMedia('(min-width: 1000px)').matches || D.documentElement.hasAttribute('data-lbz')) return;
+  D.documentElement.setAttribute('data-lbz', '');
+  var rx = /(-?\d*\.?\d+)px/g;
+  var scale = function (v) { return v.replace(rx, function (m, n) { var x = parseFloat(n); if (Math.abs(x) <= 2) return m; return (Math.round(x * F * 100) / 100) + 'px'; }); };
+  var walk = function (rules) {
+    [].forEach.call(rules, function (r) {
+      if (r.style) {
+        for (var i = 0; i < r.style.length; i++) {
+          var p = r.style[i]; if (/^(border(?!-radius)|outline|box-shadow|transition|animation)/.test(p)) continue;
+          var v = r.style.getPropertyValue(p); if (v.indexOf('px') < 0) continue;
+          r.style.setProperty(p, scale(v), r.style.getPropertyPriority(p));
+        }
+      }
+      if (r.cssRules && !(r.media && /max-width/.test(r.media.mediaText))) walk(r.cssRules);
+    });
+  };
+  D.querySelectorAll('.sqs-block style').forEach(function (st) { try { walk(st.sheet.cssRules); } catch (e) {} });
+};
   X.before = function (C) {
+    X.compact();
     X.ptType(C);
     X.split();
     X.pending(C);
