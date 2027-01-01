@@ -1,5 +1,5 @@
 {
- "v": 1798776720926,
+ "v": 1798777063972,
  "t": {
   "en": {},
   "pt": {
@@ -72,9 +72,20 @@
    "t1bg2vjr": "<a class=\"btn ghost mag\" href=\"/br/contact\">Vamos conversar <i><b>→</b><b>→</b></i></a><a class=\"ul\" href=\"#work\">Ver portfolio</a>",
    "t1oz7yps": "Portfolio",
    "tvpw2dt": "Portfolio",
-   "t1cqga1u": "<a class=\"ul\" href=\"http://instagram.com/artbianque\">Instagram</a><a class=\"ul\" href=\"/br/work\">Portfolio</a><a class=\"ul\" href=\"mailto:comercial@lucasbianque.com.br\">E-mail</a>",
+   "t1cqga1u": "<a class=\"ul\" href=\"http://instagram.com/artbianque\">Instagram</a><a class=\"ul\" href=\"/br/work\">portfolio</a><a class=\"ul\" href=\"mailto:comercial@lucasbianque.com.br\">E-mail</a>",
    "t1m6k0ba": "<a class=\"ul\" href=\"http://instagram.com/artbianque\">Instagram</a><a class=\"ul\" href=\"/br/work\">Portfolio</a><a class=\"ul\" href=\"mailto:comercial@lucasbianque.com.br\">E-mail</a>",
-   "t7eoooy": "<b>(Portfolio)</b>Projetos selecionados"
+   "t7eoooy": "<b>(Portfolio)</b>Projetos selecionados",
+   "tauomox": "<b>(Contato)</b> · Começar o seu projeto",
+   "t1r0dqd4": "Do conceito inicial<em>ao último frame.</em>",
+   "t109219q": "<b>(01)</b>O processo",
+   "t1wqrpai": "Você acompanha tudo de perto e aprova cada decisão antes do shooting.",
+   "twozh6h": "Me fale sobre <em>o seu projeto.</em>",
+   "t1bagqew": "“Ficamos muito felizes em ver a Linus sendo retratada em imagens tão bonitas.”",
+   "tr66sfe": "Lançamento de coleção ou temporada",
+   "t1uk0trk": "Lifestyle mostrando o produto em uso",
+   "t1v1x4jo": "Renovar anúncios e páginas de produto",
+   "tynd4z5": "Contar a história de um destino ou experiência",
+   "t1yz6x71": "Esteira de conteúdo para três ou mais meses"
   }
  },
  "i": {
@@ -82,7 +93,8 @@
   "ifji7xt": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/e7315b42-fa23-4fe5-b836-eba0aebc95da/250521-kouda-ilhabela-0773.jpg",
   "icmp538": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/3a6a8a9c-b0b4-4bd3-8fbd-332d0f5a0028/260223-sofia-gamboa-krugans-0645.jpg",
   "in2g1in": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/998e70ce-e198-4b86-8c50-94a78f49af54/261107-via-velo-specialized-social-ride_artbianque-0430_story.jpg",
-  "i605h54": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/7a878883-9130-4300-b5d0-e2e06ff4a9e5/250522-linus-ilhabela-0436.jpg"
+  "i605h54": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/7a878883-9130-4300-b5d0-e2e06ff4a9e5/250522-linus-ilhabela-0436.jpg",
+  "i1971w0k": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/f33c8171-2959-42c8-ae4c-0e4c45c4c890/260224-blackdog-day-01-00019.jpg"
  },
  "p": {
   "en": [],
