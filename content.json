@@ -1,5 +1,5 @@
 {
- "v": 1798776003181,
+ "v": 1798776720926,
  "t": {
   "en": {},
   "pt": {
@@ -69,7 +69,12 @@
    "t1pvtl69": "Preencha o formulário e me conte o que você está planejando. Eu cuido de todo o resto.",
    "t11nppmn": "<a class=\"ul\" href=\"/br/work\">Ver todos os projetos</a><a class=\"btn mag\" href=\"/br/contact\">Vamos conversar <i><b>→</b><b>→</b></i></a>",
    "t10mrlhh": "Vamos conversar <i><b>→</b><b>→</b></i>",
-   "t1bg2vjr": "<a class=\"btn ghost mag\" href=\"/br/contact\">Vamos conversar <i><b>→</b><b>→</b></i></a><a class=\"ul\" href=\"#work\">Ver projetos</a>"
+   "t1bg2vjr": "<a class=\"btn ghost mag\" href=\"/br/contact\">Vamos conversar <i><b>→</b><b>→</b></i></a><a class=\"ul\" href=\"#work\">Ver portfolio</a>",
+   "t1oz7yps": "Portfolio",
+   "tvpw2dt": "Portfolio",
+   "t1cqga1u": "<a class=\"ul\" href=\"http://instagram.com/artbianque\">Instagram</a><a class=\"ul\" href=\"/br/work\">Portfolio</a><a class=\"ul\" href=\"mailto:comercial@lucasbianque.com.br\">E-mail</a>",
+   "t1m6k0ba": "<a class=\"ul\" href=\"http://instagram.com/artbianque\">Instagram</a><a class=\"ul\" href=\"/br/work\">Portfolio</a><a class=\"ul\" href=\"mailto:comercial@lucasbianque.com.br\">E-mail</a>",
+   "t7eoooy": "<b>(Portfolio)</b>Projetos selecionados"
   }
  },
  "i": {
