@@ -1,5 +1,5 @@
 {
- "v": 1798780314357,
+ "v": 1798780688828,
  "t": {
   "en": {},
   "pt": {
@@ -105,7 +105,9 @@
    "t12k556z": "“A garrafa acompanha a trilha inteira, da trilha ao descanso no mirante.”",
    "t1j9tnxn": "Casting",
    "t1tk8cxa": "Shotlist",
-   "t13sau1x": "Produto em uso, <em>na trilha.</em>"
+   "t13sau1x": "Produto em uso, <em>na trilha.</em>",
+   "t13krh8d": "cronograma",
+   "t1q4gl06": "Seus dados, <em>só dessa vez.</em>"
   }
  },
  "i": {
@@ -132,7 +134,8 @@
   "i5bw04g": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/c0f57649-50f0-483b-b083-85a245dfe9d0/260223-sofia-gamboa-krugans-0238.jpg",
   "i1i61a0q": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/1ba6f917-6981-40c5-b415-e69f2f622734/250522-linus-ilhabela-1243.jpg",
   "icchutf": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/d32b98a4-0c39-4ff1-ac4d-603c9a8c4cbc/250521-kouda-ilhabela-0149.jpg",
-  "ixmgr2v": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/68348092-8e93-4993-bb05-4a89d503cda6/250405-moleskine-sao-paulo-0090.jpg"
+  "ixmgr2v": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/68348092-8e93-4993-bb05-4a89d503cda6/250405-moleskine-sao-paulo-0090.jpg",
+  "ionbcrw1": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/444c30c1-776f-4c6d-a65e-01647ff608cc/260227-blackdog-day-02-00275.jpg"
  },
  "p": {
   "en": [],
@@ -163,6 +166,7 @@
   "i1971w0k": "49% 63%",
   "in436wu": "58% 75%",
   "i1knn1tg": "58% 81%",
-  "icchutf": "51% 55%"
+  "icchutf": "51% 55%",
+  "ionbcrw1": "56% 48%"
  }
 }
