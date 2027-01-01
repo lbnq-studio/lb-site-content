@@ -230,16 +230,21 @@
 // versão compacta no computador: encolhe tudo o que tem tamanho fixo em px (letras, espaços, botões) para 85%,
 // como o zoom de 85% do navegador faria, sem mexer nas medidas que as animações usam (vh, vw, %)
 X.compact = function () {
-  var q = location.search.match(/[?&]compacto(?:=(\d{2}))?\b/), F = q && q[1] ? Math.min(0.98, Math.max(0.8, q[1] / 100)) : 0.89;
-  if (!q) return; // prévia: só com ?compacto no endereço
+  // 88% no computador para todo mundo; ?compacto=NN no endereço testa outro valor (100 = tamanho original)
+  var q = location.search.match(/[?&]compacto(?:=(\d{2,3}))?\b/), F = q && q[1] ? Math.min(1, Math.max(0.8, q[1] / 100)) : 0.88;
+  if (F >= 1) return;
+  var FT = Math.min(1, F + 0.09); // parágrafos sem serifa encolhem menos (1 a 2 px maiores que o resto)
   if (!W.matchMedia || !W.matchMedia('(min-width: 1000px)').matches || D.documentElement.hasAttribute('data-lbz')) return;
   D.documentElement.setAttribute('data-lbz', '');
   var rx = /(-?\d*\.?\d+)px/g, rv = /(-?\d*\.?\d+)vw/g;
   var VW = /^(font-size|letter-spacing|gap|row-gap|column-gap|padding|margin)/;
-  var scale = function (v, p) {
-    v = v.replace(rx, function (m, n) { var x = parseFloat(n); if (Math.abs(x) <= 2) return m; return (Math.round(x * F * 100) / 100) + 'px'; });
+  var SERIF = /(^|[\s,>+~])(h1|h2|h3|h4|blockquote|summary|dt)\b|\.sf\b|\.h2\b|\.q\b|em\b/;
+  var scale = function (v, p, sel) {
+    var f = F;
+    if (p === 'font-size' && !SERIF.test(sel || '')) { var px = (v.match(rx) || []).map(parseFloat); if (px.length && Math.max.apply(0, px) >= 14 && Math.max.apply(0, px) <= 24) f = FT; }
+    v = v.replace(rx, function (m, n) { var x = parseFloat(n); if (Math.abs(x) <= 2) return m; return (Math.round(x * f * 100) / 100) + 'px'; });
     // letras e espaços que acompanham a largura da tela (vw) também diminuem, senão os títulos grandes ficam iguais
-    if (VW.test(p)) v = v.replace(rv, function (m, n) { return (Math.round(parseFloat(n) * F * 1000) / 1000) + 'vw'; });
+    if (VW.test(p)) v = v.replace(rv, function (m, n) { return (Math.round(parseFloat(n) * f * 1000) / 1000) + 'vw'; });
     return v;
   };
   var walk = function (rules) {
@@ -248,7 +253,7 @@ X.compact = function () {
         for (var i = 0; i < r.style.length; i++) {
           var p = r.style[i]; if (/^(border(?!-radius)|outline|box-shadow|transition|animation)/.test(p)) continue;
           var v = r.style.getPropertyValue(p); if (v.indexOf('px') < 0 && v.indexOf('vw') < 0) continue;
-          r.style.setProperty(p, scale(v, p), r.style.getPropertyPriority(p));
+          r.style.setProperty(p, scale(v, p, r.selectorText), r.style.getPropertyPriority(p));
         }
       }
       if (r.cssRules && !(r.media && /max-width/.test(r.media.mediaText))) walk(r.cssRules);
