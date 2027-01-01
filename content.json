@@ -1,5 +1,5 @@
 {
- "v": 1798777804906,
+ "v": 1798779259408,
  "t": {
   "en": {},
   "pt": {
@@ -90,7 +90,8 @@
    "t6zaqiy": "Crio campanhas de foto e vídeo para marcas outdoor e de viagem, sempre em locação.",
    "t1sm02s5": "Todo projeto inclui o uso total das imagens, por tempo indeterminado. Sem licença extra para negociar depois.",
    "t1yentyk": "onde você quiser",
-   "tqxrywi": "Próximo destino"
+   "tqxrywi": "Próximo destino",
+   "t19fu6aq": "Produto em uso nas trilhas e na costa de Ilhabela."
   }
  },
  "i": {
@@ -99,19 +100,50 @@
   "icmp538": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/3a6a8a9c-b0b4-4bd3-8fbd-332d0f5a0028/260223-sofia-gamboa-krugans-0645.jpg",
   "in2g1in": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/998e70ce-e198-4b86-8c50-94a78f49af54/261107-via-velo-specialized-social-ride_artbianque-0430_story.jpg",
   "i605h54": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/7a878883-9130-4300-b5d0-e2e06ff4a9e5/250522-linus-ilhabela-0436.jpg",
-  "i1971w0k": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/f33c8171-2959-42c8-ae4c-0e4c45c4c890/260224-blackdog-day-01-00019.jpg"
+  "i1971w0k": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/f33c8171-2959-42c8-ae4c-0e4c45c4c890/260224-blackdog-day-01-00019.jpg",
+  "in436wu": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/1ba6f917-6981-40c5-b415-e69f2f622734/250522-linus-ilhabela-1243.jpg",
+  "iyodvvf": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/d942ec6c-a347-4b46-8051-8baac171bb22/250522-linus-ilhabela-0479.jpg",
+  "ifwe3uw": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/c625ccf5-371d-4c84-984b-b7df2f19a53d/250522-linus-ilhabela-0877.jpg",
+  "i9vm92l": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/7a878883-9130-4300-b5d0-e2e06ff4a9e5/250522-linus-ilhabela-0436.jpg",
+  "i1knn1tg": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/23a6c156-eae4-4416-a829-6617b93278fe/250521-kouda-ilhabela-0069.jpg",
+  "i1vyc29": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/468db683-03be-4287-bc73-77568019c459/250521-kouda-ilhabela-0177.jpg",
+  "irlhllk": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/33a29fb2-0ea4-45c9-a439-9667508de47b/250521-kouda-ilhabela-0545.jpg",
+  "i17giaql": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/12968706-db7b-412e-88c7-e45bffa2eacc/250521-kouda-ilhabela-0608.jpg",
+  "iegxy8c": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/68348092-8e93-4993-bb05-4a89d503cda6/250405-moleskine-sao-paulo-0090.jpg",
+  "ia5rtrv": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/43b0949e-8dbf-43f4-9aab-d5a418f1801c/250405-moleskine-sao-paulo-0025.jpg",
+  "ij3lll9": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/d28306af-280b-4a15-bf46-0c63ec4baaa5/250405-moleskine-sao-paulo-0057.jpg",
+  "idoleo0": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/ebc616a7-4ba9-44bf-8349-8a7937a24432/250405-moleskine-sao-paulo-0047.jpg",
+  "i4iz6ne": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/10716559-cd3e-4a45-aa75-63042025642a/260223-sofia-gamboa-krugans-1279.jpg",
+  "i108xa9o": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/b4166282-a67c-417a-9a83-19ca6fb6e750/260223-sofia-gamboa-krugans-0262-2.jpg"
  },
  "p": {
   "en": [],
   "pt": []
  },
  "h": {},
- "g": {},
+ "g": {
+  "gc2pcct": [
+   {
+    "t": "i",
+    "u": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/d28306af-280b-4a15-bf46-0c63ec4baaa5/250405-moleskine-sao-paulo-0057.jpg"
+   },
+   {
+    "t": "i",
+    "u": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/43b0949e-8dbf-43f4-9aab-d5a418f1801c/250405-moleskine-sao-paulo-0025.jpg"
+   },
+   {
+    "t": "i",
+    "u": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/ebc616a7-4ba9-44bf-8349-8a7937a24432/250405-moleskine-sao-paulo-0047.jpg"
+   }
+  ]
+ },
  "f": {
   "icmp538": "50% 63%",
   "ifji7xt": "52% 27%",
   "in2g1in": "51% 72%",
   "i605h54": "54% 87%",
-  "i1971w0k": "49% 63%"
+  "i1971w0k": "49% 63%",
+  "in436wu": "58% 75%",
+  "i1knn1tg": "58% 81%"
  }
 }
