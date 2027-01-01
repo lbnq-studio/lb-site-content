@@ -46,7 +46,7 @@
   }
   function trivial(s) { return s.length < 2 || /^[\d\s\/·()→←↓↑+×—–.:%,#*-]+$/.test(s); }
   X.keyify = function (roots) {
-    var made = 0;
+    var made = 0; X.fresh = [];
     (roots || scope()).forEach(function (root) {
       var walker = D.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [], n;
       while ((n = walker.nextNode())) list.push(n);
@@ -59,7 +59,7 @@
           if (a.closest(SKIP)) { best = null; break; }
           if (qualifies(a)) best = a; else break;
         }
-        if (best && !best.hasAttribute('data-k')) { best.setAttribute('data-k', 't' + hash(norm(best.textContent))); made++; return; }
+        if (best && !best.hasAttribute('data-k')) { best.setAttribute('data-k', 't' + hash(norm(best.textContent))); X.fresh.push(best); made++; return; }
         if (!best) { // loose text beside other elements: wrap it
           var sp = D.createElement('span'); sp.setAttribute('data-k', 't' + hash(s)); sp.className = 'lbk';
           var lead = t.nodeValue.match(/^\s*/)[0], tail = t.nodeValue.match(/\s*$/)[0];
@@ -68,7 +68,7 @@
           if (lead) frag.appendChild(D.createTextNode(lead));
           frag.appendChild(sp);
           if (tail && tail !== t.nodeValue) frag.appendChild(D.createTextNode(tail));
-          t.parentNode.replaceChild(frag, t); made++;
+          t.parentNode.replaceChild(frag, t); X.fresh.push(sp); made++;
         }
       });
     });
@@ -239,7 +239,11 @@
     // texts the page scripts build (form options, sliders…): key them and apply saved edits as they appear
     var d = C.data || {}, n = 0;
     setTimeout(X.fitAll, 0);
-    function pass() { if (X.keyify()) C.apply(); X.keyLinks(); X.applyLinks(d); }
+    // só aplica nos textos que acabaram de ganhar chave: reaplicar em tudo desmontava os títulos animados (já divididos em palavras)
+    function pass() {
+      if (X.keyify()) { var t = (d.t && d.t[C.lang]) || {}; X.fresh.forEach(function (el) { var v = t[el.getAttribute('data-k')]; if (v != null && v !== el.innerHTML) { if (el.__lbo == null) el.__lbo = el.innerHTML; el.innerHTML = v; } }); }
+      X.keyLinks(); X.applyLinks(d);
+    }
     var mo = 'MutationObserver' in W ? new MutationObserver(function () { if (n++ < 400) pass(); }) : null;
     setTimeout(pass, 0); setTimeout(pass, 400);
     if (mo) { scope().forEach(function (r) { mo.observe(r, { childList: true, subtree: true }); }); setTimeout(function () { mo.disconnect(); }, 4000); }
