@@ -262,13 +262,12 @@
     const k = el.getAttribute('data-k'), html = clean(el.innerHTML);
     if (html === clean(el.__before)) return;
     if (!html) { el.innerHTML = el.__before; return toast('O texto não pode ficar vazio'); }
-    const orig = clean(origOf(el));
-    all(k).forEach((x) => { if (x !== el) { if (x.__lbo == null) x.__lbo = x.innerHTML; x.innerHTML = html; } x.classList.add('lbx-ch'); x.classList.remove('lbx-pend'); });
+    // base = o texto que estava na página quando o editor abriu (já com o que foi publicado antes)
     if (el.__lbo == null) el.__lbo = el.__before;
-    const saved = data.t && data.t[L] && data.t[L][k] != null;
-    if (html !== orig) ch.t[L][k] = html;        // texto novo
-    else if (saved) ch.t[L][k] = null;            // voltou ao original: apaga a edição publicada
-    else delete ch.t[L][k];                       // voltou ao original e nunca foi publicado
+    const base = clean(el.__lbo);
+    all(k).forEach((x) => { if (x !== el) { if (x.__lbo == null) x.__lbo = x.innerHTML; x.innerHTML = html; } x.classList.toggle('lbx-ch', html !== base); x.classList.remove('lbx-pend'); });
+    if (html !== base) ch.t[L][k] = html;         // texto novo
+    else delete ch.t[L][k];                       // voltou ao que estava: nada a publicar
     delete ch.p[L][k];
     upd();
     const n = all(k).length;
