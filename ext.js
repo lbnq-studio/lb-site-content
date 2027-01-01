@@ -199,6 +199,11 @@
   // textos iguais em lugares diferentes que precisam de edição separada: o segundo ganha uma chave própria
   var SPLIT = [['tw4nt3r', 'strong'], ['t1pucsan', 'strong']];
   X.split = function () {
+    // item de menu: a chave vai para o link de dentro, assim trocar o texto não apaga o link
+    D.querySelectorAll('li[data-k]').forEach(function (li) {
+      var a = li.children.length === 1 && li.firstElementChild.tagName === 'A' ? li.firstElementChild : null;
+      if (a && !a.hasAttribute('data-k') && li.textContent.trim() === a.textContent.trim()) { a.setAttribute('data-k', li.getAttribute('data-k')); li.removeAttribute('data-k'); }
+    });
     SPLIT.forEach(function (s) { D.querySelectorAll(s[1] + '[data-k="' + s[0] + '"]').forEach(function (e) { e.setAttribute('data-k', s[0] + 's'); }); });
   };
   // português ocupa mais espaço: títulos serifados um pouco menores e o título da home com a largura toda
