@@ -201,7 +201,16 @@
   X.split = function () {
     SPLIT.forEach(function (s) { D.querySelectorAll(s[1] + '[data-k="' + s[0] + '"]').forEach(function (e) { e.setAttribute('data-k', s[0] + 's'); }); });
   };
+  // português ocupa mais espaço: títulos serifados um pouco menores e o título da home com a largura toda
+  X.ptType = function (C) {
+    if (C.lang !== 'pt' || D.getElementById('lb-pt-type')) return;
+    var st = D.createElement('style'); st.id = 'lb-pt-type';
+    st.textContent = '@media (min-width:768px){html .hero .hero-c h1{grid-column:1/-1;font-size:clamp(44px,6vw,105px)}' +
+      'html body .h2{font-size:clamp(36px,4.25vw,74px)}html body .hw-l .h2{font-size:clamp(32px,3.35vw,60px)}}';
+    D.head.appendChild(st);
+  };
   X.before = function (C) {
+    X.ptType(C);
     X.split();
     X.pending(C);
     var d = C.data || {};
