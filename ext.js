@@ -234,25 +234,31 @@ X.compact = function () {
   if (!q) return; // prévia: só com ?compacto no endereço
   if (!W.matchMedia || !W.matchMedia('(min-width: 1000px)').matches || D.documentElement.hasAttribute('data-lbz')) return;
   D.documentElement.setAttribute('data-lbz', '');
-  var rx = /(-?\d*\.?\d+)px/g;
-  var scale = function (v) { return v.replace(rx, function (m, n) { var x = parseFloat(n); if (Math.abs(x) <= 2) return m; return (Math.round(x * F * 100) / 100) + 'px'; }); };
+  var rx = /(-?\d*\.?\d+)px/g, rv = /(-?\d*\.?\d+)vw/g;
+  var VW = /^(font-size|letter-spacing|gap|row-gap|column-gap|padding|margin)/;
+  var scale = function (v, p) {
+    v = v.replace(rx, function (m, n) { var x = parseFloat(n); if (Math.abs(x) <= 2) return m; return (Math.round(x * F * 100) / 100) + 'px'; });
+    // letras e espaços que acompanham a largura da tela (vw) também diminuem, senão os títulos grandes ficam iguais
+    if (VW.test(p)) v = v.replace(rv, function (m, n) { return (Math.round(parseFloat(n) * F * 1000) / 1000) + 'vw'; });
+    return v;
+  };
   var walk = function (rules) {
     [].forEach.call(rules, function (r) {
       if (r.style) {
         for (var i = 0; i < r.style.length; i++) {
           var p = r.style[i]; if (/^(border(?!-radius)|outline|box-shadow|transition|animation)/.test(p)) continue;
-          var v = r.style.getPropertyValue(p); if (v.indexOf('px') < 0) continue;
-          r.style.setProperty(p, scale(v), r.style.getPropertyPriority(p));
+          var v = r.style.getPropertyValue(p); if (v.indexOf('px') < 0 && v.indexOf('vw') < 0) continue;
+          r.style.setProperty(p, scale(v, p), r.style.getPropertyPriority(p));
         }
       }
       if (r.cssRules && !(r.media && /max-width/.test(r.media.mediaText))) walk(r.cssRules);
     });
   };
-  D.querySelectorAll('.sqs-block style').forEach(function (st) { try { walk(st.sheet.cssRules); } catch (e) {} });
+  D.querySelectorAll('.sqs-block style, #lb-pt-type').forEach(function (st) { try { walk(st.sheet.cssRules); } catch (e) {} });
 };
   X.before = function (C) {
-    X.compact();
     X.ptType(C);
+    X.compact();
     X.split();
     X.pending(C);
     var d = C.data || {};
