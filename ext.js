@@ -196,7 +196,13 @@
     d.t = d.t || {}; ['en', 'pt'].forEach(function (l) { d.t[l] = d.t[l] || {}; put(d.t[l], (p.t || {})[l]); });
     ['i', 'h', 'g', 'f'].forEach(function (k) { d[k] = d[k] || {}; put(d[k], p[k]); });
   };
+  // textos iguais em lugares diferentes que precisam de edição separada: o segundo ganha uma chave própria
+  var SPLIT = [['tw4nt3r', 'strong'], ['t1pucsan', 'strong']];
+  X.split = function () {
+    SPLIT.forEach(function (s) { D.querySelectorAll(s[1] + '[data-k="' + s[0] + '"]').forEach(function (e) { e.setAttribute('data-k', s[0] + 's'); }); });
+  };
   X.before = function (C) {
+    X.split();
     X.pending(C);
     var d = C.data || {};
     X.keyify(); X.keyLinks(); X.keyGalleries(); X.keySources();

@@ -75,6 +75,10 @@
   .lbx-foc{position:relative;display:inline-block;cursor:crosshair;max-width:100%}
   .lbx-foc img{max-width:100%;max-height:60vh;display:block;border-radius:8px}
   .lbx-foc i{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #000a;pointer-events:none}
+  .lbx-tb{position:absolute;z-index:2147483001;display:flex;gap:4px;background:#151515;border:1px solid #444;border-radius:999px;padding:4px;box-shadow:0 10px 30px rgba(0,0,0,.5);font:12px "Helvetica Neue",Helvetica,Arial,sans-serif}
+  .lbx-tb button{appearance:none;border:0;background:none;color:#ecece8;border-radius:999px;padding:6px 11px;font:inherit;cursor:pointer;white-space:nowrap}
+  .lbx-tb button:hover{background:#2a2a2a}
+  .lbx-tb .i{font-style:italic;font-family:Georgia,serif;font-size:14px}.lbx-tb .b{font-weight:700}
   .lbx-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483003;background:#ecece8;color:#121212;padding:10px 16px;border-radius:999px}
   `;
   D.head.appendChild(css);
@@ -89,11 +93,19 @@
   function clean(html) {
     const box = D.createElement('div'); box.innerHTML = html;
     const walk = (n) => {
-      [...n.childNodes].forEach((c) => {
+      [...n.childNodes].forEach((c0) => {
+        let c = c0;
         if (c.nodeType === 3) return;
         if (c.nodeType !== 1) { c.remove(); return; }
         walk(c);
-        const tag = c.tagName;
+        let tag = c.tagName;
+        // o Safari guarda itálico e negrito como <span style>: vira <em>/<b> antes de limpar os estilos
+        if (tag === 'SPAN' && c.getAttribute('style') && !c.className) {
+          const st = c.style, it = /italic/.test(st.fontStyle), bd = /bold|[6-9]00/.test(st.fontWeight);
+          if (it || bd) { const nw = D.createElement(it ? 'em' : 'b'); nw.append(...c.childNodes); c.replaceWith(nw); c = nw; tag = nw.tagName; }
+        }
+        // itálico do navegador (<i>) vira <em>, que é o itálico com o estilo do site
+        if (tag === 'I') { const nw = D.createElement('em'); nw.append(...c.childNodes); c.replaceWith(nw); c = nw; tag = 'EM'; }
         if (['EM', 'I', 'B', 'STRONG', 'BR', 'SPAN', 'SMALL', 'A'].includes(tag)) {
           if (tag === 'SPAN' || tag === 'A') { [...c.attributes].forEach((a) => { if (!/^(class|href)$/.test(a.name)) c.removeAttribute(a.name); }); }
           else [...c.attributes].forEach((a) => c.removeAttribute(a.name));
@@ -122,11 +134,29 @@
     count = Object.keys(ch.t.en).length + Object.keys(ch.t.pt).length + Object.keys(ch.i).length + Object.keys(ch.p.en).length + Object.keys(ch.p.pt).length + Object.keys(ch.h).length + Object.keys(ch.g).length + Object.keys(ch.f).length;
     bar.querySelector('#lbx-n').textContent = count ? count + (count === 1 ? ' mudança para publicar' : ' mudanças para publicar') : 'Nenhuma mudança';
     bar.querySelector('#lbx-pub').disabled = !count; bar.querySelector('#lbx-drop').disabled = !count;
+    saveDraft();
   };
+  // rascunho: tudo o que ainda não foi publicado fica guardado neste navegador, para não se perder se a página recarregar
+  const DK = 'lbdraft:' + location.pathname;
+  let draftReady = false;
+  function saveDraft() { if (!draftReady) return; try { count ? localStorage.setItem(DK, JSON.stringify({ v: Date.now(), ch })) : localStorage.removeItem(DK); } catch (_) {} }
+  function dropDraft() { try { localStorage.removeItem(DK); } catch (_) {} }
+  function restoreDraft() {
+    let o = null; try { o = JSON.parse(localStorage.getItem(DK) || 'null'); } catch (_) {}
+    draftReady = true;
+    if (!o || !o.ch || Date.now() - o.v > 14 * 864e5) return;
+    const d = o.ch, n = ['en', 'pt'].reduce((a, l) => a + Object.keys((d.t || {})[l] || {}).length + Object.keys((d.p || {})[l] || {}).length, 0) + ['i', 'h', 'g', 'f'].reduce((a, k) => a + Object.keys(d[k] || {}).length, 0);
+    if (!n) return dropDraft();
+    if (!confirm('Você tem ' + n + (n === 1 ? ' mudança' : ' mudanças') + ' desta página que não foram publicadas. Recuperar?')) return dropDraft();
+    ['en', 'pt'].forEach((l) => { Object.assign(ch.t[l], (d.t || {})[l] || {}); Object.assign(ch.p[l], (d.p || {})[l] || {}); });
+    ['i', 'h', 'g', 'f'].forEach((k) => Object.assign(ch[k], d[k] || {}));
+    Object.keys(ch.t[L]).forEach((k) => { const v = ch.t[L][k]; all(k).forEach((x) => { if (x.__lbo == null) x.__lbo = x.innerHTML; if (v != null) x.innerHTML = v; x.classList.add('lbx-ch'); }); });
+    upd(); toast('Mudanças recuperadas. Confira e publique.', 5000);
+  }
   const leaving = (e) => { if (count) { e.preventDefault(); e.returnValue = ''; } };
   window.addEventListener('beforeunload', leaving);
-  bar.querySelector('#lbx-exit').onclick = () => { if (count && !confirm('Sair sem publicar? As mudanças vão se perder.')) return; window.removeEventListener('beforeunload', leaving); location.href = location.pathname; };
-  bar.querySelector('#lbx-drop').onclick = () => { if (!confirm('Descartar as mudanças desta página?')) return; window.removeEventListener('beforeunload', leaving); location.reload(); };
+  bar.querySelector('#lbx-exit').onclick = () => { if (count && !confirm('Sair sem publicar? As mudanças vão se perder.')) return; dropDraft(); window.removeEventListener('beforeunload', leaving); location.href = location.pathname; };
+  bar.querySelector('#lbx-drop').onclick = () => { if (!confirm('Descartar as mudanças desta página?')) return; dropDraft(); window.removeEventListener('beforeunload', leaving); location.reload(); };
   bar.querySelector('#lbx-other').onclick = () => {
     const a = D.querySelector('.lang a[hreflang]');
     if (!a) return toast('Essa página não tem versão em ' + NAME[O]);
@@ -137,7 +167,7 @@
   // marca o que já tem tradução pendente
   D.querySelectorAll('[data-k]').forEach((el) => { if (pending.has(el.getAttribute('data-k'))) el.classList.add('lbx-pend'); });
   // links não navegam no modo editor
-  D.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a && !e.target.closest('.lbx-bar,.lbx-pan,.lbx-mod')) e.preventDefault(); }, true);
+  D.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a && !e.target.closest('.lbx-bar,.lbx-pan,.lbx-mod,.lbx-tb')) e.preventDefault(); }, true);
   D.querySelectorAll('details').forEach((d) => { d.open = true; });
 
   // ---------- senha ----------
@@ -191,16 +221,42 @@
   }
 
   // ---------- edição de texto ----------
-  let cur = null;
+  let cur = null, tb = null;
+  // barrinha de formatação: selecione as palavras e clique
+  function showTools(el) {
+    if (tb) tb.remove();
+    tb = $(`<div class="lbx-tb">
+      <button class="i" data-a="italic" title="Itálico (Cmd+I)">Itálico</button>
+      <button class="b" data-a="bold" title="Negrito (Cmd+B)">Negrito</button>
+      <button data-a="plain" title="Tira itálico e negrito das palavras selecionadas">Sem formatação</button>
+      <button data-a="orig" title="Volta o texto e a formatação ao que está publicado">Desfazer tudo</button></div>`);
+    D.body.appendChild(tb);
+    const r = el.getBoundingClientRect();
+    tb.style.left = Math.max(8, r.left + scrollX) + 'px';
+    tb.style.top = Math.max(64 + scrollY, r.top + scrollY - 44) + 'px';
+    tb.addEventListener('mousedown', (e) => e.preventDefault());
+    tb.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b || !cur) return;
+      e.preventDefault(); e.stopPropagation();
+      const a = b.getAttribute('data-a'), sel = getSelection();
+      if (a === 'orig') { cur.innerHTML = cur.__before; return; }
+      if (!sel.rangeCount || sel.isCollapsed || !cur.contains(sel.anchorNode)) return toast('Selecione as palavras primeiro');
+      if (a === 'plain') {
+        D.execCommand('removeFormat');
+      } else D.execCommand(a === 'italic' ? 'italic' : 'bold');
+    });
+  }
   function startEdit(el) {
     if (cur === el) return;
     if (cur) stopEdit();
     cur = el; el.__before = el.innerHTML;
     el.contentEditable = 'true'; el.classList.add('lbx-on'); el.focus();
+    showTools(el);
     const sel = getSelection(); const r = D.createRange(); r.selectNodeContents(el); r.collapse(false); sel.removeAllRanges(); sel.addRange(r);
   }
   function stopEdit(cancel) {
     const el = cur; if (!el) return; cur = null;
+    if (tb) { tb.remove(); tb = null; }
     el.contentEditable = 'false'; el.classList.remove('lbx-on');
     if (cancel) { el.innerHTML = el.__before; return; }
     const k = el.getAttribute('data-k'), html = clean(el.innerHTML);
@@ -220,7 +276,7 @@
     if (suggest) panel(k, html);
   }
   D.addEventListener('click', (e) => {
-    if (e.target.closest('.lbx-bar,.lbx-pan,.lbx-mod')) return;
+    if (e.target.closest('.lbx-bar,.lbx-pan,.lbx-mod,.lbx-tb')) return;
     if (e.target.closest('.lbx-lnk,.lbx-gbtn')) return;
     const lnk = e.target.closest('a[data-lba]');
     if (lnk) linkBar(lnk); else if (lbar) { lbar.remove(); lbar = null; }
@@ -576,9 +632,11 @@
         ['i', 'h', 'g', 'f'].forEach((k) => Object.assign(pd[k], changes[k] || {}));
         pd.v = t0; localStorage.setItem('lbpend', JSON.stringify(pd));
       } catch (_) {}
-      Object.assign(ch, { t: { en: {}, pt: {} }, i: {}, p: { en: {}, pt: {} }, h: {}, g: {}, f: {} }); upd();
-      toast('Publicado. No seu navegador já aparece. Para os visitantes, em até 5 minutos.', 6000);
+      Object.assign(ch, { t: { en: {}, pt: {} }, i: {}, p: { en: {}, pt: {} }, h: {}, g: {}, f: {} }); dropDraft(); upd();
+      toast('Publicado: ' + (r.n || 0) + ((r.n || 0) === 1 ? ' mudança' : ' mudanças') + '. No seu navegador já aparece. Para os visitantes, em até 5 minutos.', 6000);
       window.removeEventListener('beforeunload', leaving);
+      if (cur) stopEdit(true);
+      D.documentElement.style.pointerEvents = 'none';
       setTimeout(() => location.reload(), 1800);
     } catch (e) {
       toast(e.message === 'auth' ? 'A senha expirou. Entre de novo e publique.' : 'Não consegui publicar (' + e.message + '). Tente de novo.', 6000);
@@ -589,6 +647,7 @@
   // ---------- começo ----------
   ensureExt().then(() => { setupGalleries(); });
   (key ? post('auth').then((r) => (r.ok ? null : login())).catch(() => login()) : login()).then(() => {
+    restoreDraft();
     toast('Clique num texto ou numa foto para editar. Enter salva, Esc cancela.', 5000);
   });
 })();

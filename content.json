@@ -1,13 +1,13 @@
 {
- "v": 1798770273573,
+ "v": 1798771166428,
  "t": {
   "en": {},
   "pt": {
    "tjyotl4": "Conteúdo bonito chama atenção. <em>Estratégia correta traz crescimento.</em>",
    "tpedsfr": "Campanhas estratégicas de foto e vídeo para marcas inspiradas pelo mundo outdoor.",
-   "t1tig1vq": "<em>Atenção não é crescimento.</em> Cada etapa do funil tem um papel, e o conteúdo precisa acompanhar o cliente do primeiro contato com a marca até a compra. <span>Sou o Lucas! Crio campanhas em que estratégia e estética sempre andam juntas.</span><br>",
+   "t1tig1vq": "<em>Atenção não é crescimento.</em> Cada etapa do funil tem um papel, e o conteúdo precisa acompanhar o cliente do primeiro contato com a marca até a compra. <span>Sou o Lucas! Crio campanhas em que estratégia e estética sempre andam juntas.</span>",
    "t1i5g82z": "Uma imagem bonita chama atenção. Mas um conteúdo que não leva em consideração os objetivos, metas e até mesmo o momento do negócio, é um conteúdo que não vende.",
-   "t1tag8h8": "Campanhas<br>ao ar livre, <span>feitas pra vender.</span>",
+   "t1tag8h8": "Campanhas<br>ao ar livre, <em>feitas pra vender.</em>",
    "t1qgkue5": "Uma campanha para um lançamento ou temporada, com foto e vídeo produzidos nos mesmos dias.",
    "t5orpjz": "Detalhes, características e vídeos para tráfego pago dos produtos, do topo ao fundo do funil.",
    "t1rkki18": "Ads e páginas de produto",
@@ -15,7 +15,7 @@
    "tjtv14y": "Você já sabe o que a sua marca precisa comunicar. Meu trabalho é transformar isso em uma campanha que traga resultados, e é o que eu mais gosto de fazer.",
    "to99efp": "Sou fotógrafo e filmmaker e produzo conteúdo para marcas inspiradas pelo mundo outdoor. Cuido de tudo, do moodboard, do casting, das locações e da entrega final, e nada vai pro shooting sem a sua aprovação.",
    "t1xq6bvv": "No fim das contas, eu quero que você sinta que tem um parceiro nesse projeto. Alguém que entende o que a sua marca precisa, que conhece os seus produtos e que constrói uma estratégia em cima das suas metas de negócio.",
-   "t11b813h": "O processo<span>do início ao fim.</span>",
+   "t11b813h": "O processo <em>do início ao fim.</em>",
    "t1iexd8z": "Você preenche um formulário curto e agenda uma conversa de 30 minutos. Conversamos sobre os seus próximos lançamentos, o que o conteúdo precisa alcançar e se faz sentido trabalharmos juntos.",
    "twxqln8": "Produção e entrega",
    "tw4nt3r": "Produção",
@@ -28,10 +28,10 @@
    "twmmzez": "Sou fotógrafo e filmmaker no litoral brasileiro e trabalho com marcas inspiradas pelo mundo outdoor. Eu acredito que produções de conteúdo precisam ser tão estratégicos quanto bonitos. Por isso cada campanha começa pelos seus objetivos atuais, pelos produtos que precisam vender mais e pelos canais onde o conteúdo vai rodar.",
    "ts3vb71": "Boa parte do meu tempo livre é nos lugares onde os produtos dos meus clientes são usados. Em trilhas, no mar, acampando. Por isso eu sei como apresentar um produto dentro do seu contexto de uso.",
    "t1670u6r": "Eu quero que você sinta que tem um parceiro nesse projeto. Alguém que entende o que a sua marca precisa e que desenvolva uma campanha em cima dos objetivos atuais da sua marca.",
-   "tsabb76": "Conteúdo bonito, sozinho, <span>não sustenta uma marca.</span>",
+   "tsabb76": "Conteúdo bonito, sozinho, <em>não sustenta uma marca.</em>",
    "t1gdohxo": "Produções recorrentes durante o ano, com a mesma direção visual em cada campanha.",
    "tki3two": "Em todos os projetos",
-   "tmdtdyi": "Alguns <span>projetos </span><i>recentes</i>",
+   "tmdtdyi": "Alguns projetos <em>recentes</em>",
    "t14bdfke": "Cuido. Conceito, locações, casting, styling e todo o dia de shooting. Se você já tem uma equipe para alguma das etapas, trabalhamos juntos sem problema nenhum.",
    "tzw5z2b": "Produto em uso, nas trilhas e na costa de Ilhabela.",
    "trv6l6s": "Um editorial de joias misturando texturas e contrastes inesperados.",
@@ -39,8 +39,10 @@
    "tagmx8i": "O processo",
    "t64jva2": "Portfolio",
    "t1a57rvy": "Criar o seu projeto",
-   "t102vjem": "<b>(02) serviços</b>",
-   "tym3mqo": "(08) Criar o seu projeto"
+   "t102vjem": "<b>(02)</b>Serviços",
+   "tym3mqo": "(08) Criar o seu projeto",
+   "tw4nt3rs": "Em <em>locação</em>",
+   "t9ns1ld": "Nunca em fundo branco"
   }
  },
  "i": {
