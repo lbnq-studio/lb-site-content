@@ -1,5 +1,5 @@
 {
- "v": 1798779883436,
+ "v": 1798780147397,
  "t": {
   "en": {},
   "pt": {
@@ -100,7 +100,11 @@
    "t1y1deh7": "O escopo deste projeto",
    "t16v8hhh": "Conceito",
    "t1jqaa1o": "Escolhi locações com verde, pedra e areia para que a sandália Mostarda fosse a única cor forte em cada foto.",
-   "t1as6ihw": "As imagens, <em>rodando nos canais da marca.</em>"
+   "t1as6ihw": "As imagens, <em>rodando nos canais da marca.</em>",
+   "tomlmjg": "Um dia de trilha <em>em uma ilha.</em>",
+   "t12k556z": "“A garrafa acompanha a trilha inteira, da trilha ao descanso no mirante.”",
+   "t1j9tnxn": "Casting",
+   "t1tk8cxa": "Shotlist"
   }
  },
  "i": {
@@ -125,7 +129,8 @@
   "i4iz6ne": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/10716559-cd3e-4a45-aa75-63042025642a/260223-sofia-gamboa-krugans-1279.jpg",
   "i108xa9o": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/7c1e0295-286d-4b3f-b72c-906c0db8d453/260223-sofia-gamboa-krugans-0152.jpg",
   "i5bw04g": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/c0f57649-50f0-483b-b083-85a245dfe9d0/260223-sofia-gamboa-krugans-0238.jpg",
-  "i1i61a0q": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/1ba6f917-6981-40c5-b415-e69f2f622734/250522-linus-ilhabela-1243.jpg"
+  "i1i61a0q": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/1ba6f917-6981-40c5-b415-e69f2f622734/250522-linus-ilhabela-1243.jpg",
+  "icchutf": "https://images.squarespace-cdn.com/content/6632f86dfb79920c08096ef3/d32b98a4-0c39-4ff1-ac4d-603c9a8c4cbc/250521-kouda-ilhabela-0149.jpg"
  },
  "p": {
   "en": [],
@@ -155,6 +160,7 @@
   "i605h54": "54% 87%",
   "i1971w0k": "49% 63%",
   "in436wu": "58% 75%",
-  "i1knn1tg": "58% 81%"
+  "i1knn1tg": "58% 81%",
+  "icchutf": "51% 55%"
  }
 }
