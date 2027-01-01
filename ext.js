@@ -230,8 +230,8 @@
 // versão compacta no computador: encolhe tudo o que tem tamanho fixo em px (letras, espaços, botões) para 85%,
 // como o zoom de 85% do navegador faria, sem mexer nas medidas que as animações usam (vh, vw, %)
 X.compact = function () {
-  var F = 0.85;
-  if (!/[?&]compacto\b/.test(location.search)) return; // prévia: só com ?compacto no endereço
+  var q = location.search.match(/[?&]compacto(?:=(\d{2}))?\b/), F = q && q[1] ? Math.min(0.98, Math.max(0.8, q[1] / 100)) : 0.89;
+  if (!q) return; // prévia: só com ?compacto no endereço
   if (!W.matchMedia || !W.matchMedia('(min-width: 1000px)').matches || D.documentElement.hasAttribute('data-lbz')) return;
   D.documentElement.setAttribute('data-lbz', '');
   var rx = /(-?\d*\.?\d+)px/g;
